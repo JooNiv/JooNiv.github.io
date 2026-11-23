@@ -11,6 +11,8 @@ const AccessCardComponent = ({ title, href, teaser, description, links }) => {
         <img
           src={prependBaseURL(teaser)}
           alt="teaser"
+          loading="lazy"
+          decoding="async"
           className="w-full h-[227px] object-cover"
         />
         <CCardContent className="flex flex-col border-none px-10 pb-10 pt-6">

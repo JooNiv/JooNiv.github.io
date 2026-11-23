@@ -31,6 +31,8 @@ const ResourceDetails = ({ resource, hidden }) => (
                 className="w-full max-w-[420px] lg:w-[320px] shrink-0 aspect-video object-cover self-start"
                 src={prependBaseURL(resource.image)}
                 alt={resource.name}
+                loading="lazy"
+                decoding="async"
             />
         )}
         <div className="flex flex-col gap-4 grow min-w-0">
