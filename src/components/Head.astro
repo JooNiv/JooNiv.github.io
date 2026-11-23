@@ -1,5 +1,6 @@
 ---
 import { themeToCss } from '@cscfi/csc-ui'
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import { constants } from '../lib/constants.js'
 import { isDevSite } from '../lib/env.js'
 
@@ -40,8 +41,7 @@ const brandTheme = themeToCss({ primary: '#004E84' }).replace(':root', ':root:ro
   <link rel="preload" as="image" href="/assets/images/FiQCI-banner.webp"
         imagesrcset="/assets/images/FiQCI-banner-640.webp 640w, /assets/images/FiQCI-banner-1024.webp 1024w, /assets/images/FiQCI-banner.webp 1280w, /assets/images/FiQCI-banner-1920.webp 1920w"
         imagesizes="100vw" fetchpriority="high">
-  <link rel="preconnect" href="https://rsms.me/" crossorigin>
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin>
   {matomoUrl && <link rel="preconnect" href={`https://${matomoUrl}`}>}
   <link rel="dns-prefetch" href="https://fiqci-backend.2.rahtiapp.fi">
   <slot />
