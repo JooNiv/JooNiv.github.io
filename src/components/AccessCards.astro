@@ -1,0 +1,43 @@
+---
+import { mdiArrowRight, mdiOpenInNew } from '@mdi/js'
+import CscUiElements from './CscUiElements.astro'
+import { prependBaseURL, isExternal } from '../utils/url'
+
+const { cards = [] } = Astro.props
+---
+<CscUiElements />
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 mb-2 sm:mb-0 gap-[32px]">
+  {cards.map(({ title, teaser, description, links }) => (
+    <c-card class="flex flex-auto flex-col flex-wrap border border-gray-200 dark:border-border rounded-none shadow-md overflow-hidden hover:shadow-lg p-0 m-0 w-full bg-[#0D2B53] text-white">
+      <img
+        src={prependBaseURL(teaser)}
+        alt="teaser"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-[227px] object-cover"
+      />
+      <c-card-content class="flex flex-col border-none px-10 pb-10 pt-6">
+        <h3 class='text-[22px] font-bold mr-10'>{title}</h3>
+
+        <div class="text-md">{description}</div>
+
+        <div class="flex flex-col space-y-2">
+          {links.map(link => (
+            <a href={prependBaseURL(link.href)} class="text-sky-200 hover:underline font-semibold flex items-center gap-1">
+              {link.title} <c-icon path={isExternal(link.href) ? mdiOpenInNew : mdiArrowRight}></c-icon>
+            </a>
+          ))}
+        </div>
+      </c-card-content>
+    </c-card>
+  ))}
+</div>
+<div class="mt-4">
+  <div class="flex items-center gap-3 text-md text-on-surface py-4">Other quantum resources will continuously be added to the FiQCI infrastructure.</div>
+  <a href={prependBaseURL('/status')} class="text-fiqci-link hover:underline font-bold">
+    <div class="flex items-center gap-3">
+      <div class="text-sm">Service status</div>
+      <c-icon class="text-lg" path={mdiArrowRight}></c-icon>
+    </div>
+  </a>
+</div>

@@ -1,0 +1,65 @@
+---
+import { prependBaseURL } from '../utils/url'
+
+const { supportEmail, feedbackEmail, supporterLogoPath, funderLogoPath, copyright } = Astro.props
+---
+<div class="bg-gray-100 dark:bg-surface-muted text-gray-700 dark:text-on-surface-muted text-sm">
+  <div class='mx-2 sm:mx-8 lg:mx-[100px] min-[2600px]:mx-auto min-[2600px]:max-w-[50vw]'>
+    <div class="py-4 flex flex-wrap md:flex-nowrap justify-between items-start space-y-4 md:space-y-0">
+      <div class='flex content-evenly space-x-8'>
+        <div class="w-full md:w-auto py-6 mr-8">
+          <p class="font-semibold text-[16px] pb-4">Brought to you by:</p>
+          <div class="flex flex-wrap items-center space-x-0 lg:space-x-3 mt-1">
+            {supporterLogoPath && (
+              <>
+                <img src={prependBaseURL(`${supporterLogoPath}/footer-logo-vtt.webp`)} alt="VTT" loading="lazy" decoding="async" class="h-12 w-auto" width="260" height="175" />
+                <img src={prependBaseURL(`${supporterLogoPath}/footer-logo-aalto.webp`)} alt="Aalto University" loading="lazy" decoding="async" class="h-12 w-auto dark:brightness-0 dark:invert" width="190" height="175" />
+                <img src={prependBaseURL(`${supporterLogoPath}/footer-logo-csc.svg`)} alt="CSC" loading="lazy" decoding="async" class="h-12 w-auto dark:brightness-0 dark:invert" width="300" height="189" />
+              </>
+            )}
+          </div>
+        </div>
+
+        <div class="w-full md:w-auto py-6">
+          <p class="font-semibold text-[16px] pb-4">Supported by:</p>
+          <div class="flex flex-wrap items-center space-x-0 lg:space-x-3 mt-1">
+            {funderLogoPath && (
+              <>
+                <img src={prependBaseURL(`${funderLogoPath}/Academy_of_Finland.webp`)} alt="Academy of Finland" loading="lazy" decoding="async" class="h-16 w-auto" width="300" height="162" />
+                <img src={prependBaseURL(`${funderLogoPath}/EU-RRF.webp`)} alt="EU Funding" loading="lazy" decoding="async" class="h-12 w-auto" width="360" height="108" />
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full md:w-auto text-left py-6">
+        <p class="font-semibold text-[16px] pb-4">Feedback</p>
+        <a href={`mailto:${feedbackEmail}`} class="text-base text-fiqci-link hover:underline">
+          {feedbackEmail}
+        </a>
+      </div>
+
+      <div class="w-full md:w-auto text-left py-6">
+        <p class="font-semibold text-[16px] pb-4">Customer support</p>
+        <a href={`mailto:${supportEmail}`} class="text-base text-fiqci-link hover:underline">
+          {supportEmail}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="bg-gray-200 dark:bg-surface-sunken py-10">
+    <div class='sm:mx-8 lg:mx-[100px] mx-2 min-[2600px]:mx-auto min-[2600px]:max-w-[50vw]'>
+      <div class="flex flex-col md:flex-row justify-between text-base items-center text-gray-600 dark:text-on-surface-muted space-y-2 md:space-y-0">
+        <p class="text-center md:text-left">
+          {copyright}
+        </p>
+        <div class="flex space-x-4 text-gray-950 dark:text-on-surface">
+          <a href={prependBaseURL('/accessibility')} class="underline">
+            Accessibility statements
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

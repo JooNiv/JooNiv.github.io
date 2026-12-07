@@ -3,7 +3,7 @@ import '../styles/global.css'
 import Head from '../components/Head.astro'
 import SearchMeta from '../components/SearchMeta.astro'
 import { NavigationHeader } from '../components/NavigationHeader.jsx'
-import { Footer } from '../components/Footer.jsx'
+import Footer from '../components/Footer.astro'
 import { SiteChrome } from '../components/SiteChrome.jsx'
 import { constants } from '../lib/constants.js'
 import { getNavItems } from '../lib/site.js'
@@ -30,10 +30,10 @@ const { title, description, image, search } = Astro.props
     <footer class="bg-gray-100 dark:bg-surface-muted text-gray-700 dark:text-on-surface-muted text-sm" id="footer">
       <Footer
         supportEmail={constants.support_email}
+        copyright={constants.copyright}
         feedbackEmail={constants.feedback_email}
         supporterLogoPath={constants.footer_icons}
         funderLogoPath={constants.funder_logos}
-        copyright={constants.copyright}
       />
     </footer>
   </body>

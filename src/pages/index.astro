@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Section from '../components/Section.astro'
-import { Hero } from '../components/Hero.jsx'
-import { AccessCards } from '../components/AccessCards.jsx'
+import Hero from '../components/Hero.astro'
+import AccessCards from '../components/AccessCards.astro'
 import { BlogCards } from '../components/BlogCards.jsx'
 import { EventCards } from '../components/EventCards.jsx'
 import { constants } from '../lib/constants.js'
@@ -20,9 +20,9 @@ const pitch = [
 ]
 ---
 <BaseLayout title="Welcome" search={pageSearch('/')}>
-  <Hero client:load {...home.hero} />
+  <Hero {...home.hero} />
 
-  <Section heading="Get Access"><AccessCards client:load cards={home.access_cards || []} /></Section>
+  <Section heading="Get Access"><AccessCards cards={home.access_cards || []} /></Section>
   <Section heading="Blogs and Instructions"><BlogCards client:load publications={publications} /></Section>
   <Section heading="Events"><EventCards client:load events={events} /></Section>
 
