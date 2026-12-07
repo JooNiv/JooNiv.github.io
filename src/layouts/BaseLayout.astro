@@ -2,7 +2,7 @@
 import '../styles/global.css'
 import Head from '../components/Head.astro'
 import SearchMeta from '../components/SearchMeta.astro'
-import { NavigationHeader } from '../components/NavigationHeader.jsx'
+import NavigationHeader from '../components/NavigationHeader.astro'
 import Footer from '../components/Footer.astro'
 import { SiteChrome } from '../components/SiteChrome.jsx'
 import { constants } from '../lib/constants.js'
@@ -22,7 +22,7 @@ const headerLogo = await getImage({ src: logo, height: 56, layout: 'none' })
   <body class="flex flex-col min-h-screen dark:bg-surface dark:text-on-surface">
     <SiteChrome client:load />
     <header class="sticky top-0 bg-surface z-40 min-h-16" id="navigation-header">
-      <NavigationHeader client:load logo={headerLogo.src} nav={getNavItems()} currentPath={Astro.url.pathname} />
+      <NavigationHeader logo={headerLogo.src} nav={getNavItems()} currentPath={Astro.url.pathname} />
     </header>
 
     <main class="block flex-[1_0]" aria-label="Content">

@@ -279,10 +279,3 @@ c-modal > c-card::part(root) {
     overflow: auto;
 }
 
-.navigation-header-mobile c-button::part(root) {
-    width: 100%;
-}
-
-.navigation-header-mobile c-button::part(content) {
-    justify-items: start;
-}

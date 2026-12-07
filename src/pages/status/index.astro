@@ -8,6 +8,6 @@ const page = pageByUrl('/status/')
 ---
 <PageLayout title={page.title}>
   <div class="not-prose">
-    <ServiceStatus client:only="react" {...constants['/status/']} />
+    <ServiceStatus client:load {...constants['/status/']} />
   </div>
 </PageLayout>
