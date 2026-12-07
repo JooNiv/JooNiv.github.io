@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro'
 import { SiteChrome } from '../components/SiteChrome.jsx'
 import { constants } from '../lib/constants.js'
 import { getNavItems } from '../lib/site.js'
+import logo from '../assets/images/FiQCI-logo.webp'
 
 const { title, description, image, search } = Astro.props
 ---
@@ -19,7 +20,7 @@ const { title, description, image, search } = Astro.props
   <body class="flex flex-col min-h-screen dark:bg-surface dark:text-on-surface">
     <SiteChrome client:load />
     <header class="sticky top-0 bg-surface z-40 min-h-16" id="navigation-header">
-      <NavigationHeader client:load logo={constants.logo} nav={getNavItems()} currentPath={Astro.url.pathname} />
+      <NavigationHeader client:load logo={logo.src} nav={getNavItems()} currentPath={Astro.url.pathname} />
     </header>
 
     <main class="block flex-[1_0]" aria-label="Content">
@@ -32,8 +33,6 @@ const { title, description, image, search } = Astro.props
         supportEmail={constants.support_email}
         copyright={constants.copyright}
         feedbackEmail={constants.feedback_email}
-        supporterLogoPath={constants.footer_icons}
-        funderLogoPath={constants.funder_logos}
       />
     </footer>
   </body>

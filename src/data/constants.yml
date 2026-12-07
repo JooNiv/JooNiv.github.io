@@ -3,11 +3,6 @@ author: The FiQCI Consortium
 copyright: © 2024 The FiQCI Consortium.
 feedback_email: fiqci-feedback@postit.csc.fi
 support_email: servicedesk@csc.fi
-logo: assets/images/FiQCI-logo.webp
-preview: assets/images/FiQCI-logo-preview.webp
-favicon: assets/images/favicon.webp
-footer_icons: assets/footer-icons
-funder_logos: assets/images/funders
 description: >-
   Web presence of the Finnish Quantum-Computing Infrastructure. We provide state-of-the-art quantum-computing 
   services to Finnish RDI communities.
@@ -66,36 +61,6 @@ cookie_consent:
         title: How to get access
         href: /access
 
-  access_cards:
-    - title: Quantum computers
-      href: /access/#quantum
-      teaser: /assets/images/vtt-images/VTT_lab-2.webp
-      description: |-
-        The Finnish quantum-computing infrastructure (FiQCI) provides access to quantum computers
-        through the LUMI supercomputer environment. Currently there are two quantum computers
-        available for use: Aalto Q20 and VTT Q50.
-      links:
-        - title: Quantum computer resources
-          href: /access/#quantum
-    - title: Supercomputers
-      href: /access/#super
-      teaser: /assets/images/FiQCI-banner.webp
-      description: |-
-        The backbone of the classical HPC resources in FiQCI, and the portal for quantum computing resources, 
-        is the pan-European EuroHPC LUMI supercomputer.
-      links:
-        - title: Supercomputer resources
-          href: /access/#super
-    - title: Emulation resources
-      href: /access/#emulation
-      teaser: /assets/images/FiQCI-banner.webp
-      description: |-
-        With the LUMI supercomputer it is possible to emulate quantum computers with up to 44 qubits.
-        This allows for testing and development of quantum algorithms without the need for actual quantum hardware.
-      links:
-        - title: Emulation resources
-          href: /access/#emulation
-
 "/access/":
 
   getting_started:
@@ -110,81 +75,6 @@ cookie_consent:
         For estimating the runtime of a quantum job try out the FiQCI QPU resource estimator.
       type: info
       link: "https://fiqci.fi/resource-estimator"
-
-  quantum_resources:
-    - name: Aalto Q20
-      desc: |-
-        Aalto Q20 is an IQM superconducting quantum computer with 20 qubits in a square grid topology. It is operated by Aalto University.
-      image: "/assets/images/aalto-qc/aalto-q20.webp"
-      links:
-        - link: "/resource-call"
-          teaser: "Apply for access to Aalto Q20"
-        - link: "https://docs.csc.fi/computing/quantum-computing/running-quantum-jobs/"
-          teaser: "How to access Aalto Q20, instructions"
-          icon: mdiArrowRight
-
-    - name: VTT Q50
-      desc: |-
-        VTT Q50 is based on superconducting technology and provides 53 qubits in a square grid topology.
-        Hybrid HPC+QC access was opened in 2025. VTT Q50 is operated by VTT, and was co-developed with IQM Quantum Computers.
-      image: "/assets/images/vtt-images/VTT_lab-2.webp"
-      links:
-        - link: "/resource-call"
-          teaser: "Apply for access to VTT Q50"
-        - link: "https://docs.csc.fi/computing/quantum-computing/running-quantum-jobs/"
-          teaser: "How to access VTT Q50, instructions"
-          icon: mdiArrowRight
-        - link: "https://qx.vtt.fi/docs/devices/q50.html"
-          teaser: "Read more about VTT Q50 (VTT website)"
-          icon: mdiOpenInNew
-      
-    - name: LUMI-Q VLQ
-      desc: |-
-        LUMI-Q VLQ is a superconducting IQM quantum computer with 24 qubits in a star topology. It is operated by IT4I.
-      image: "/assets/images/vlq-images/vlq-image.jpg"
-      links:
-        - link: "/resource-call"
-          teaser: "Apply for access to LUMI-Q VLQ"
-        - link: "https://docs.csc.fi/computing/quantum-computing/running-quantum-jobs/"
-          teaser: "How to access LUMI-Q VLQ, instructions"
-          icon: mdiArrowRight
-        - link: "https://docs.it4i.cz/en/docs/clusters/vlq/introduction"
-          teaser: "Read more about LUMI-Q VLQ (IT4I website)"
-          icon: mdiOpenInNew
-    
-    - name: VTT Q5 (Helmi)
-      retired: true
-      desc: |-
-        VTT Q5 (Helmi) was a superconducting quantum computer with 5 qubits in a star topology. It was operated by VTT, and was co-developed with IQM Quantum Computers. The device was decommissioned in 2026.
-      image: "/assets/images/vtt-images/VTT_lab-2.webp"
-      links:
-        - link: "https://qx.vtt.fi/docs/devices/q5.html"
-          teaser: "Read more about VTT Q5 (VTT website)"
-          icon: mdiOpenInNew
-
-  supercomputer_resources:
-    - name: LUMI
-      desc: |-
-        Presently the backbone of the classical HPC and AI resources in FiQCI. The pre-exascale EuroHPC LUMI supercomputer
-        serves as the portal for hybrid HPC+QC. LUMI is hosted by CSC in Kajaani, Finland.
-      image: "/assets/images/FiQCI-banner.webp"
-      links:
-        - link: "https://docs.lumi-supercomputer.eu/"
-          teaser: "How to access Lumi"
-          icon: mdiArrowRight
-        - link: "https://www.lumi-supercomputer.eu/"
-          teaser: "Read more about LUMI (LUMI website)"
-          icon: mdiOpenInNew
-
-  emulation_resources:
-    - name: Quantum emulation with LUMI
-      desc: |-
-        The LUMI supercomputer enables full emulation and simulation of quantum algorithms of up to 44 qubits.
-      image: "/assets/images/FiQCI-banner.webp"
-      links:
-        - link: "https://docs.csc.fi/apps/qiskit/"
-          teaser: "Quantum emulation documentation"
-          icon: mdiArrowRight
 
 "/about/":
   desc: |-

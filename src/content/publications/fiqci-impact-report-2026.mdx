@@ -3,7 +3,7 @@ title: "FiQCI RRF Impact Report 2022-2025"
 date: 2026-03-10
 collection: publications
 header:
-  teaser: /assets/images/fiqci-impact-report-2026/1qubit.webp
+  teaser: ../../assets/images/fiqci-impact-report-2026/1qubit.webp
 published: true
 author: FiQCI
 tags:
@@ -17,9 +17,15 @@ filters:
   Theme: Technical # Technical, Algorithm, Programming, HPC+QC+AI
 ---
 
+import { Image } from 'astro:assets'
+import img_FiQCI_banner from '../../assets/images/FiQCI-banner.webp'
+import img_EU_RRF from '../../assets/images/funders/EU-RRF.webp'
+import img_Academy_of_Finland from '../../assets/images/funders/Academy_of_Finland.webp'
+import img_1qubit from '../../assets/images/fiqci-impact-report-2026/1qubit.webp'
+
 ---
 
-<img src="/assets/images/FiQCI-banner.webp" alt="FiQCI Impact Report banner" style="width:100%; max-width:100%; display:block; margin-bottom:1.5em;" />
+<Image src={img_FiQCI_banner} alt="FiQCI Impact Report banner" style="width:100%; max-width:100%; display:block; margin-bottom:1.5em;" />
 
 <h1 style="font-size:1.6em; font-weight:bold; margin-bottom:0.25em;">RRF Impact Report: Building Finland's hybrid high-performance quantum computing capability through the Finnish Quantum-Computing Infrastructure (FiQCI)</h1>
 
@@ -36,8 +42,8 @@ This report was written for the Research Council of Finland RRF Impact Report se
 | **Sustainable growth dimension** | Sustainable society with contributions to sustainability of public finances and sustainable well-being |
 
 <div style="display:flex; align-items:center; gap:2em; margin:1.5em 0; flex-wrap:wrap;">
-  <img src="/assets/images/funders/EU-RRF.webp" alt="EU NextGenerationEU logo" style="height:80px; object-fit:contain;" />
-  <img src="/assets/images/funders/Academy_of_Finland.webp" alt="Research Council of Finland" style="height:80px; object-fit:contain;" />
+  <Image src={img_EU_RRF} alt="EU NextGenerationEU logo" style="height:80px; width:auto; object-fit:contain;" />
+  <Image src={img_Academy_of_Finland} alt="Research Council of Finland" style="height:80px; width:auto; object-fit:contain;" />
 </div>
 
 ---
@@ -113,7 +119,7 @@ Several use-case examples were created, with accompanying blog posts explaining 
 <div style="background-color:#EAF2FB; border:1.5px solid #A8C8E8; padding:1em 1.2em; margin:2em 0; border-radius:4px;">
   <strong style="color:#1a2e4a; font-size:0.95em; text-transform:uppercase; letter-spacing:0.06em;">Case Study: Design of Topological Quantum Materials</strong>
   <div style="margin-top:0.8em;">
-    <img src="/assets/images/fiqci-impact-report-2026/1qubit.webp" alt="Case study: topological quantum materials figure" style="width:100%; display:block; margin-bottom:1em;" />
+    <Image src={img_1qubit} alt="Case study: topological quantum materials figure" style="width:100%; display:block; margin-bottom:1em;" />
     <p style="color:#1a1a1a; margin:0 0 0.8em 0;">An impact example from Aalto University shows how FiQCI turns early-stage national capability into high-impact science: in 2024, the team, led by Jose Lado, demonstrated how to compute so-called <em>topological invariants</em> using two quantum-circuit approaches. The results were validated against classical benchmarks and circuit simulations to make the limits and accuracy transparent. The experiment was run on the FiQCI infrastructure utilising the LUMI supercomputer and the VTT Q5 "Helmi" quantum computer.</p>
     <p style="color:#1a1a1a; margin:0 0 0.8em 0;">The work illustrates a practical and reproducible hybrid workflow that can later be extended to more complex, strongly interacting materials as devices become less noisy, supporting the long-term pathway toward designing novel materials relevant to energy-efficient electronics and more robust quantum technologies.</p>
     <p style="color:#1a1a1a; margin:0;">For details, see additional information <a href="#references">[1]</a> and <a href="#references">[2]</a>.</p>
@@ -262,8 +268,8 @@ Second, FiQCI should prepare for the transition from the noisy devices of today 
 ---
 
 <div style="display:flex; align-items:center; gap:2em; margin:1.5em 0; flex-wrap:wrap;">
-  <img src="/assets/images/funders/EU-RRF.webp" alt="EU NextGenerationEU logo" style="height:80px; object-fit:contain;" />
-  <img src="/assets/images/funders/Academy_of_Finland.webp" alt="Research Council of Finland" style="height:80px; object-fit:contain;" />
+  <Image src={img_EU_RRF} alt="EU NextGenerationEU logo" style="height:80px; width:auto; object-fit:contain;" />
+  <Image src={img_Academy_of_Finland} alt="Research Council of Finland" style="height:80px; width:auto; object-fit:contain;" />
 </div>
 
 *This impact report was written in February 2026 by the Finnish Quantum-Computing Infrastructure (FiQCI) consortium. This project has received funding from the European Union – NextGenerationEU instrument and is funded by the Research Council of Finland under grant number 346146.*

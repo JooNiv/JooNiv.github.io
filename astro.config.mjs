@@ -9,7 +9,6 @@ import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import { isProductionSite, siteUrl } from './src/lib/env.js'
 import { redirectPaths } from './src/lib/redirects.js'
-import rehypeTeaser from './src/lib/rehype-teaser.js'
 import rehypeMathPassthrough from './src/lib/rehype-math-passthrough.js'
 
 const excludedFromSitemap = page => {
@@ -28,8 +27,10 @@ export default defineConfig({
     ...(isProductionSite ? [sitemap({ filter: page => !excludedFromSitemap(page) })] : []),
   ],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeMathPassthrough, rehypeTeaser] }),
+    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeMathPassthrough] }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
+  // Sources are already compressed WebP; 75 keeps re-encoded files at about their original size
+  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { webp: { quality: 75 } } } },
   vite: { plugins: [tailwindcss()] },
 })

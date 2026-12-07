@@ -3,7 +3,7 @@ title: 'Finland opens quantum computer for research purposes – the fusion of q
 date: 2022-11-01
 collection: publications
 header:
-  teaser: /assets/images/FiQCI-banner.webp
+  teaser: ../../assets/images/FiQCI-banner.webp
 published: true
 author: FiQCI
 tags:
@@ -12,17 +12,15 @@ filters:
   Skill level: Beginner # Beginner, Advanced
   Type: News # Blog, Instructions, News, Resource Call
   Theme: Technical # Technical, Algorithm, Programming, HPC+QC+AI
+lead: "VTT’s quantum computer HELMI (“Pearl”) has been connected with the pan-European supercomputer LUMI (“Snow”), hosted by CSC - IT Center for Science. The connection to Europe’s most powerful classical supercomputer enables the best possible use of the quantum computer’s computing power. This is the first time in Europe that this kind of hybrid service connecting a supercomputer and a general-purpose quantum computer is opened for researchers."
 ---
+
+import { Image } from 'astro:assets'
+import img_FiQCI_banner from '../../assets/images/FiQCI-banner.webp'
 
 {/* # Finland opens quantum computer for research purposes – the fusion of quantum computing and supercomputing enables completely new science */}
 
-*VTT’s quantum computer HELMI (“Pearl”) has been connected with the pan-European supercomputer LUMI (“Snow”), 
-hosted by CSC - IT Center for Science. The connection to Europe’s most powerful classical supercomputer 
-enables the best possible use of the quantum computer’s computing power. This is the first time in Europe 
-that this kind of hybrid service connecting a supercomputer and a general-purpose quantum computer is 
-opened for researchers.*
-
-<img src="/assets/images/FiQCI-banner.webp" alt="FiQCI-Banner" />
+<Image src={img_FiQCI_banner} alt="FiQCI-Banner" />
 
 Quantum computers, while potentially extremely powerful at certain tasks, need supervision by traditional 
 classical computers. Finland is one of the few countries worldwide that has connected a quantum computer 

@@ -3,7 +3,7 @@ title: 'Quantum k-means for clustering and segmenting satellite images'
 date: 2024-08-22
 collection: publications
 header:
-  teaser: /assets/images/Satellite-Thumbnail.webp
+  teaser: ../../assets/images/Satellite-Thumbnail.webp
 published: true
 author: Meeri Makitalo
 tags:
@@ -16,6 +16,29 @@ filters:
   Type: Blog # Blog, Instructions, News, Resource Call
   Theme: Algorithm, HPC+QC+AI, Programming # Technical, Algorithm, Programming, HPC+QC+AI
 ---
+
+import { Image } from 'astro:assets'
+import img_Residential_1 from '../../assets/images/QKmeans-Blog/Residential_1.webp'
+import img_Forest_1 from '../../assets/images/QKmeans-Blog/Forest_1.webp'
+import img_Circuit from '../../assets/images/QKmeans-Blog/Circuit.webp'
+import img_QKmeansEuroSAT1 from '../../assets/images/QKmeans-Blog/QKmeansEuroSAT1.webp'
+import img_KmeansEuroSAT1 from '../../assets/images/QKmeans-Blog/KmeansEuroSAT1.webp'
+import img_QKmeansEuroSAT4 from '../../assets/images/QKmeans-Blog/QKmeansEuroSAT4.webp'
+import img_KmeansEuroSAT4 from '../../assets/images/QKmeans-Blog/KmeansEuroSAT4.webp'
+import img_QKmeansEuroSAT6 from '../../assets/images/QKmeans-Blog/QKmeansEuroSAT6.webp'
+import img_KmeansEuroSAT6 from '../../assets/images/QKmeans-Blog/KmeansEuroSAT6.webp'
+import img_Cluster_residential from '../../assets/images/QKmeans-Blog/Cluster_residential.webp'
+import img_Cluster_forest from '../../assets/images/QKmeans-Blog/Cluster_forest.webp'
+import img_AnnualCrop_1623 from '../../assets/images/QKmeans-Blog/AnnualCrop_1623.webp'
+import img_HerbaceousVegetation_82 from '../../assets/images/QKmeans-Blog/HerbaceousVegetation_82.webp'
+import img_Highway_364 from '../../assets/images/QKmeans-Blog/Highway_364.webp'
+import img_Industrial_106 from '../../assets/images/QKmeans-Blog/Industrial_106.webp'
+import img_River_219 from '../../assets/images/QKmeans-Blog/River_219.webp'
+import img_QAnnualCrop_1623 from '../../assets/images/QKmeans-Blog/QAnnualCrop_1623.webp'
+import img_QHerbaceousVegetation_82 from '../../assets/images/QKmeans-Blog/QHerbaceousVegetation_82.webp'
+import img_QHighway_364 from '../../assets/images/QKmeans-Blog/QHighway_364.webp'
+import img_QIndustrial_106 from '../../assets/images/QKmeans-Blog/QIndustrial_106.webp'
+import img_QRiver_219 from '../../assets/images/QKmeans-Blog/QRiver_219.webp'
 
 Machine learning is used to process and analyze different types of datasets for example to extract information and make predictions about the data. Machine learning algorithms can be used in image processing, filtering, image segmentation, clustering, or signal processing. These algorithms become heavy to run as they consume plenty of computational resources when the complexity and amount of data increases [[1,2]](#references). Working with large amounts of data has become more and more important for multiple industries [[3]](#references). One example is the field of Earth observation, where for example satellite image data needs to be analyzed [[2,4]](#references). The images can contain high amounts of information depending on what is being researched and how.
 
@@ -30,14 +53,14 @@ Previously, the EuroSAT data set has been classified with a quantum convolutiona
 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
 
   <div style="width: 45%; text-align: center; margin-bottom: 10px;">
-    <img src="/assets/images/QKmeans-Blog/Residential_1.webp" alt="Example of an image that is labeled as Residential" style="width: 100%;" />
+    <Image src={img_Residential_1} alt="Example of an image that is labeled as Residential" style="width: 100%;" />
     <p>
     <em>Example of an image that is labeled as Residential</em>
     </p>
   </div>
 
   <div style="width: 45%; text-align: center; margin-bottom: 10px;">
-    <img src="/assets/images/QKmeans-Blog/Forest_1.webp" alt="Example of an image that is labeled as Forest" style="width: 100%;" />
+    <Image src={img_Forest_1} alt="Example of an image that is labeled as Forest" style="width: 100%;" />
     <p>
     <em>Example of an image that is labeled as Forest</em>
     </p>
@@ -70,7 +93,7 @@ Kopczyk also presents one of the most common ways of finding the similarity betw
 <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
 
   <div style="width: 100%; text-align: center; margin-bottom: 10px;">
-    <img src="/assets/images/QKmeans-Blog/Circuit.webp" alt="The circuit diagram of the swap test" style="width: 10cm;" />
+    <Image src={img_Circuit} alt="The circuit diagram of the swap test" style="width: 10cm;" />
     <p>
     <em>Figure 2: The circuit diagram of the swap test used to compute the similarity between two quantum states.</em>
     </p>
@@ -223,27 +246,27 @@ The clusters can also be visualized by plotting. **Figure 3** shows the results 
 <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
 
   <div style="width: 45%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/QKmeansEuroSAT1.webp" alt="QDataset1" style="width: 100%;" />
+    <Image src={img_QKmeansEuroSAT1} alt="QDataset1" style="width: 100%;" />
   </div>
 
   <div style="width: 46%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/KmeansEuroSAT1.webp" alt="Dataset1" style="width: 100%;" />
+    <Image src={img_KmeansEuroSAT1} alt="Dataset1" style="width: 100%;" />
   </div>
 
   <div style="width: 45%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/QKmeansEuroSAT4.webp" alt="QDataset4" style="width: 100%;" />
+    <Image src={img_QKmeansEuroSAT4} alt="QDataset4" style="width: 100%;" />
   </div>
 
   <div style="width: 45%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/KmeansEuroSAT4.webp" alt="Dataset1" style="width: 100%;" />
+    <Image src={img_KmeansEuroSAT4} alt="Dataset1" style="width: 100%;" />
   </div>
   
   <div style="width: 46%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/QKmeansEuroSAT6.webp" alt="QDataset6" style="width: 100%;" />
+    <Image src={img_QKmeansEuroSAT6} alt="QDataset6" style="width: 100%;" />
   </div>
 
   <div style="width: 45%; text-align: center; margin: 10px;">
-    <img src="/assets/images/QKmeans-Blog/KmeansEuroSAT6.webp" alt="Dataset6" style="width: 100%;" />
+    <Image src={img_KmeansEuroSAT6} alt="Dataset6" style="width: 100%;" />
   </div>
 
   <div style="width: 100%; text-align: left; margin-top: 10px;">
@@ -259,14 +282,14 @@ Each point in the cluster can be traced back to the image that it represents. Th
 <div style="display: flex; flex-direction: column; align-items: center;">
 
   <div style="width: 100%; text-align: center; margin-bottom: 10px;">
-    <img src="/assets/images/QKmeans-Blog/Cluster_residential.webp" alt="Cluster Residential" style="width: 100%;" />
+    <Image src={img_Cluster_residential} alt="Cluster Residential" style="width: 100%;" />
     <p>
     <em>(a) The images of residential areas with their true and predicted labels.</em>
     </p>
   </div>
   
   <div style="width: 100%; text-align: center; margin-bottom: 10px;">
-    <img src="/assets/images/QKmeans-Blog/Cluster_forest.webp" alt="Cluster Forest" style="width: 100%;" />
+    <Image src={img_Cluster_forest} alt="Cluster Forest" style="width: 100%;" />
     <p>
     <em>(b) The images of forest with their true and predicted labels.</em>
     </p>
@@ -295,43 +318,43 @@ The results of the image segmentation done with the quantum k-means algorithm ca
 <div style="display: flex; flex-wrap: wrap; justify-content: center;">
 
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/AnnualCrop_1623.webp" alt="AnnualCrop" style="width: 100%;" />
+    <Image src={img_AnnualCrop_1623} alt="AnnualCrop" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/HerbaceousVegetation_82.webp" alt="Vegetation" style="width: 100%;" />
+    <Image src={img_HerbaceousVegetation_82} alt="Vegetation" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/Highway_364.webp" alt="Highway" style="width: 100%;" />
+    <Image src={img_Highway_364} alt="Highway" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/Industrial_106.webp" alt="Industrial" style="width: 100%;" />
+    <Image src={img_Industrial_106} alt="Industrial" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/River_219.webp" alt="River" style="width: 100%;" />
+    <Image src={img_River_219} alt="River" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/QAnnualCrop_1623.webp" alt="QAnnualCrop" style="width: 100%;" />
+    <Image src={img_QAnnualCrop_1623} alt="QAnnualCrop" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/QHerbaceousVegetation_82.webp" alt="QVegetation" style="width: 100%;" />
+    <Image src={img_QHerbaceousVegetation_82} alt="QVegetation" style="width: 100%;" />
   </div>
 
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/QHighway_364.webp" alt="QHighway" style="width: 100%;" />
+    <Image src={img_QHighway_364} alt="QHighway" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/QIndustrial_106.webp" alt="QIndustrial" style="width: 100%;" />
+    <Image src={img_QIndustrial_106} alt="QIndustrial" style="width: 100%;" />
   </div>
   
   <div style="width: 19%; text-align: center; margin: 3px;">
-    <img src="/assets/images/QKmeans-Blog/QRiver_219.webp" alt="QRiver" style="width: 100%;" />
+    <Image src={img_QRiver_219} alt="QRiver" style="width: 100%;" />
   </div>
 
   <div style="width: 100%; text-align: left; margin-top: 10px;">

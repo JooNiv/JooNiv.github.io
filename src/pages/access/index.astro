@@ -1,13 +1,24 @@
 ---
+import { getCollection } from 'astro:content'
 import PageLayout from '../../layouts/PageLayout.astro'
 import { GetAccess } from '../../components/GetAccess.jsx'
 import { constants } from '../../lib/constants.js'
 import { pageByUrl } from '../../lib/pages.js'
 
 const page = pageByUrl('/access/')
+const resources = (await getCollection('accessResources'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({ id, ...data, image: data.image.src }))
+const inCategory = category => resources.filter(resource => resource.category === category)
 ---
 <PageLayout title={page.title}>
   <div class="not-prose">
-    <GetAccess client:load {...constants['/access/']} />
+    <GetAccess
+      client:load
+      {...constants['/access/']}
+      quantum_resources={inCategory('quantum')}
+      supercomputer_resources={inCategory('supercomputer')}
+      emulation_resources={inCategory('emulation')}
+    />
   </div>
 </PageLayout>

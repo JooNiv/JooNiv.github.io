@@ -3,7 +3,7 @@ title: 'FiQCI Error Mitigation Service Available' #Blog title
 date: 2026-06-03 #the date of publication as yyyy-mm-dd
 collection: publications #don't change
 header: #thumbnail image for the post
-  teaser: /assets/images/ems-rem/ems_blog_teaser.webp #e.g /assets/images/topology/thumbnail.{extension}
+  teaser: ../../assets/images/ems-rem/ems_blog_teaser.webp
 published: true
 author: Essi Maaranen #name of the author
 tags: #keywords related to the topic of the blog, e.g Helmi, Quantum, etc
@@ -14,10 +14,8 @@ filters: #choose appropriate filters from the commented options. If multiple sep
   Skill level: Beginner # Beginner, Advanced
   Type: Blog # Blog, Instructions, News, Resource Call
   Theme: Technical, Programming # Technical, Algorithm, Programming, QC+HPC+AI
+lead: "The FiQCI software stack has been extended with a simple-to-use quantum error mitigation service (EMS). The EMS offers users the ability to easily add error mitigation methods to quantum jobs submitted through LUMI and executed on VTT Q50. Currently, the service supports, for example, readout error mitigation (REM) as an error mitigation method in post-processing. This can be applied either automatically or manually. The automatic mode aims for ease of use and minimal effort from the user, while the manual method offers more control. This notebook focuses on REM but EMS also provides utilities similar to the qiskit primitives (Sampler and Estimator) for sampling and expectation value calculation. In addition to REM these utilities support dynamical decoupling, Pauli twirling, and zero-noise extrapolation. For more info on EMS see [FiQCI EMS Documentation](https://fiqci.fi/fiqci-ems/)."
 ---
-
-*The FiQCI software stack has been extended with a simple-to-use quantum error mitigation service (EMS). The EMS offers users the ability to easily add error mitigation methods to quantum jobs submitted through LUMI and executed on VTT Q50. Currently, the service supports, for example, readout error mitigation (REM) as an error mitigation method in post-processing. This can be applied either automatically or manually. The automatic mode aims for ease of use and minimal effort from the user, while the manual method offers more control. This notebook focuses on REM but EMS also provides utilities similar to the qiskit primitives (Sampler and Estimator) for sampling and expectation value calculation. In addition to REM these utilities support dynamical decoupling, Pauli twirling, and zero-noise extrapolation. For more info on EMS see [FiQCI EMS Documentation](https://fiqci.fi/fiqci-ems/).*
-
 ## What Is Error Mitigation and Why Is It Needed?
 
 Current quantum computers are in the noisy intermediate-scale quantum (NISQ) era. They have a qubit count ranging from tens to hundreds of qubits, noise affects performance, and they do not yet support full quantum error correction (QEC). Various methods for dealing with noise and errors on quantum computers are under active development, many of which are usable on NISQ devices. 
@@ -73,13 +71,13 @@ When readout error mitigation is applied using the FiQCI error mitigation servic
 
 The following usage example demonstrates how adding readout error mitigation improves the results of a quantum circuit. The quantum circuit that will be used in this example creates a three-qubit full entangled Greenberger-Horne-Zeilinger (GHZ) state, that is, $(\ket{000}+\ket{111})/\sqrt{2}$. The quantum circuit is shown in Fig. 1. 
 
-![GHZ Quantum Circuit](/assets/images/ems-rem/ghz.webp)
+![GHZ Quantum Circuit](../../assets/images/ems-rem/ghz.webp)
 
 **Figure 1**: Quantum circuit for constructing the three-qubit Greenberger-Horne-Zeilinger state.
 
 In an ideal case both $\ket{000}$ and $\ket{111}$ would be observed with a $50\%$ probability and no other states should be observed. However, due to errors and noise, states other than $\ket{000}$ or $\ket{111}$, such as $\ket{010}$ or $\ket{110}$, may also be observed. Nevertheless, the states $\ket{000}$ and $\ket{111}$ should be the most common states observed and the other measurement outcomes should be a clear minority even on current-day quantum computers. Fig. 2 shows a histogram of the raw counts obtained directly from VTT Q50 without any error mitigation, and the counts after readout error mitigation has been applied to them. 
 
-![Counts](/assets/images/ems-rem/counts.webp)
+![Counts](../../assets/images/ems-rem/counts.webp)
 
 **Figure 2**: A histogram of raw and mitigated counts.
 

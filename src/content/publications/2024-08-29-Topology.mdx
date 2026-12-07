@@ -3,7 +3,7 @@ title: 'Why Qubit Layout Should Be Considered when Designing Quantum Circuits'
 date: 2024-08-29
 collection: publications
 header:
-  teaser: /assets/images/topology/thumbnail.webp
+  teaser: ../../assets/images/topology/thumbnail.webp
 published: true
 description: |-
     As quantum computing continues to advance, the architecture of quantum processing units (QPUs) is becoming increasingly critical to the performance of quantum circuits, the backbone of all quantum algorithms. A key factor influencing the design of these circuits is qubit connectivity—how qubits are arranged and interact within a QPU. Different quantum platforms exhibit unique connectivity patterns that directly impact how quantum circuits are implemented and optimized.
@@ -15,9 +15,18 @@ filters:
   Skill level: Beginner # Beginner, Advanced
   Type: Blog # Blog, Instructions, News, Resource Call
   Theme: Technical # Technical, Algorithm, Programming, HPC+QC+AI
+lead: "As quantum computing continues to advance, the architecture of quantum processing units (QPUs) is becoming increasingly critical to the performance of quantum circuits, the backbone of all quantum algorithms. A key factor influencing the design of these circuits is qubit connectivity—how qubits are arranged and interact within a QPU. Different quantum platforms exhibit unique connectivity patterns that directly impact how quantum circuits are implemented and optimized."
 ---
 
-*As quantum computing continues to advance, the architecture of quantum processing units (QPUs) is becoming increasingly critical to the performance of quantum circuits, the backbone of all quantum algorithms. A key factor influencing the design of these circuits is qubit connectivity—how qubits are arranged and interact within a QPU. Different quantum platforms exhibit unique connectivity patterns that directly impact how quantum circuits are implemented and optimized.*
+import { Image } from 'astro:assets'
+import img_grid from '../../assets/images/topology/grid.webp'
+import img_all_to_all from '../../assets/images/topology/all-to-all.webp'
+import img_encode_v1 from '../../assets/images/topology/encode_v1.webp'
+import img_encode_v2 from '../../assets/images/topology/encode_v2.webp'
+import img_star_shaped from '../../assets/images/topology/star-shaped.webp'
+import img_linear_chain from '../../assets/images/topology/linear-chain.webp'
+import img_heatmap from '../../assets/images/topology/heatmap.webp'
+import img_bar_graph from '../../assets/images/topology/bar_graph.webp'
 
 In this post, we explore how qubit connectivity patterns shape circuit design and influence performance across various quantum architectures, including superconducting qubits, trapped ions, photonic qubits, and neutral atom qubits. To illustrate these concepts, we present a specific example involving the encoded Grover's search algorithm, demonstrating how different connectivity models necessitate tailored approaches to circuit design for optimal performance. We highlight the significance of qubit layout in superconducting quantum computers on the Helmi QPU. Thoughtful consideration of QPU qubit layout in circuit design can lead to significant performance improvements.
 
@@ -30,7 +39,7 @@ Different quantum computer implementations, such as superconducting qubits, trap
     Superconducting quantum computers typically arrange qubits in a 2D grid pattern on a chip, where each qubit interacts with its nearest neighbors, forming a lattice-like connectivity [[1]](#references). The strength of the interaction, or coupling, between qubits is largely determined by their physical proximity. The grid layout requires careful circuit design to minimize the need for long-range interactions, which require additional operations such as SWAP gates to bring qubits virtually closer together. Superconducting qubits are controlled using microwave electronics and pulse shaping techniques [[2]](#references). These qubits are, however, prone to imperfections such as decoherence, crosstalk, and leakage to non-computational states [[3]](#references). Circuit designs must therefore optimize qubit placement and operation sequences to mitigate these imperfections, aiming to reduce circuit depth and improve overall performance.
 
     <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-        <img src="/assets/images/topology/grid.webp" alt="2d-grid" stype="width: 70%" />
+        <Image src={img_grid} alt="2d-grid" style="width: 70%" />
     </figure>
 **Figure 1.** 2D-grid connectivity graph, the blue dots represent qubits
 
@@ -41,7 +50,7 @@ Different quantum computer implementations, such as superconducting qubits, trap
 
 
     <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-        <img src="/assets/images/topology/all-to-all.webp" alt="connectivity of IonQ device" style="width: 80%;" />
+        <Image src={img_all_to_all} alt="connectivity of IonQ device" style="width: 80%;" />
     </figure>
  **Figure 2.** All-to-all connectivity graph, the blue dots represent qubits   
 
@@ -79,24 +88,24 @@ Encoded Version 1 (Figure 3) is based on the work by Pokharel and Lidar [[12]](#
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-        <img src="/assets/images/topology/encode_v1.webp" alt="encode_v1" />
+        <Image src={img_encode_v1} alt="encode_v1" />
     </figure>
 </div>
 **Figure 3.** Circuit 1 encoded with a star-shaped layout.
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-        <img src="/assets/images/topology/encode_v2.webp" alt="encode_v2" />
+        <Image src={img_encode_v2} alt="encode_v2" />
     </figure>
 </div>
 **Figure 4.** Circuit 2 encoded with a linear chain layout.
 
 <div style="display: flex; justify-content: center; align-items: center; margin: 0; padding: 0;">
     <figure style="margin: 0 20px; text-align: center;">
-        <img src="/assets/images/topology/star-shaped.webp" alt="Star-shaped topology" />
+        <Image src={img_star_shaped} alt="Star-shaped topology" />
     </figure>
     <figure style="margin: 0 20px; text-align: center;">
-        <img src="/assets/images/topology/linear-chain.webp" alt="Linear-chain topology" />
+        <Image src={img_linear_chain} alt="Linear-chain topology" />
     </figure>
 </div>
 
@@ -155,12 +164,12 @@ Table 1 shows the marked states (inputs) for the Grover's search algorithm and t
 When these circuits were run on our 5-qubit QPU, Circuit 1 outperformed Circuit 2, demonstrating greater efficiency due to the layout-optimized design. The transpiled circuit depths of Circuits 1 and 2 are 29 and 54, respectively. This highlights how the same logical circuit can yield different results depending on how well the physical qubit layout matches the hardware's connectivity. On average, Version 1 of the circuit performs 1.6 times better than Version 2, as seen in Figures 6 and 7.
 
 <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-    <img src="/assets/images/topology/heatmap.webp" alt="Results of Grover's search on Helmi" />
+    <Image src={img_heatmap} alt="Results of Grover's search on Helmi" />
 </figure>
 **Figure 6.** Accuracy for Grover's search algorithm for different oracle marked state on Helmi QPU for both circuit version 1 (left) and version 2 (right).
 
 <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-    <img src="/assets/images/topology/bar_graph.webp" alt="Results of Grover's search on Helmi" />
+    <Image src={img_bar_graph} alt="Results of Grover's search on Helmi" />
 </figure>
 **Figure 7.** Performance comparison of Circuit 1 and Circuit 2 on Helmi QPU.
 

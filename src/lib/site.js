@@ -1,5 +1,6 @@
 /** Shared site helpers: publication and event collections, their URLs, date formatting, search text and nav items. */
 import { getCollection } from 'astro:content'
+import { createMarkdownProcessor } from '@astrojs/markdown-remark'
 import { constants } from './constants.js'
 import { pages } from './pages.js'
 
@@ -32,6 +33,13 @@ export const getEventEntries = async () =>
 
 const isVisible = entry => !entry.data.hidden
 
+let markdown
+// Renders a short frontmatter string (e.g. a post lead) as inline Markdown
+export const renderInline = async text => {
+  markdown ??= await createMarkdownProcessor({ syntaxHighlight: false })
+  return (await markdown.render(text)).code.trim().replace(/^<p>|<\/p>$/g, '')
+}
+
 
 export const getPublications = async () =>
   (await getPublicationEntries()).filter(isVisible).map((entry, index) => ({
@@ -40,7 +48,7 @@ export const getPublications = async () =>
     title: entry.data.title,
     url: publicationUrl(entry.id),
     date: formatDMY(entry.data.date),
-    teaser: entry.data.header.teaser || '',
+    teaser: entry.data.header.teaser?.src || '',
     hidden: JSON.stringify(entry.data.hidden ?? null),
     filters: filtersAsStrings(entry.data.filters),
   }))

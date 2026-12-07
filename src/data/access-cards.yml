@@ -1,0 +1,31 @@
+- id: quantum
+  title: Quantum computers
+  href: /access/#quantum
+  teaser: ../assets/images/vtt-images/VTT_lab-2.webp
+  description: |-
+    The Finnish quantum-computing infrastructure (FiQCI) provides access to quantum computers
+    through the LUMI supercomputer environment. Currently there are two quantum computers
+    available for use: Aalto Q20 and VTT Q50.
+  links:
+    - title: Quantum computer resources
+      href: /access/#quantum
+- id: super
+  title: Supercomputers
+  href: /access/#super
+  teaser: ../assets/images/FiQCI-banner.webp
+  description: |-
+    The backbone of the classical HPC resources in FiQCI, and the portal for quantum computing resources, 
+    is the pan-European EuroHPC LUMI supercomputer.
+  links:
+    - title: Supercomputer resources
+      href: /access/#super
+- id: emulation
+  title: Emulation resources
+  href: /access/#emulation
+  teaser: ../assets/images/FiQCI-banner.webp
+  description: |-
+    With the LUMI supercomputer it is possible to emulate quantum computers with up to 44 qubits.
+    This allows for testing and development of quantum algorithms without the need for actual quantum hardware.
+  links:
+    - title: Emulation resources
+      href: /access/#emulation

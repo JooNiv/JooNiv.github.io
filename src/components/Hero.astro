@@ -2,8 +2,10 @@
 import { mdiArrowRight, mdiArrowDown, mdiOpenInNew } from '@mdi/js'
 import CscUiElements from './CscUiElements.astro'
 import { prependBaseURL, isExternal, isAnchor } from '../utils/url'
+import { heroBanner } from '../lib/banner.js'
 
 const { tagline, subtitle, buttons = [], announcement } = Astro.props
+const banner = await heroBanner()
 
 const iconPath = href => isExternal(href) ? mdiOpenInNew : isAnchor(href) ? mdiArrowDown : mdiArrowRight
 const buttonText = 'text-white text-sm sm:text-md py-3 wrap-break-word'
@@ -14,13 +16,8 @@ const buttonColors = '[--c-primary:#0D2B53]! [--c-primary-hover:var(--color-blue
   <div id="hero-container" class="w-full min-h-[400px] relative">
     <img
       id="hero-background-image"
-      src={prependBaseURL('/assets/images/FiQCI-banner.webp')}
-      srcset={
-        `${prependBaseURL('/assets/images/FiQCI-banner-640.webp')} 640w, ` +
-        `${prependBaseURL('/assets/images/FiQCI-banner-1024.webp')} 1024w, ` +
-        `${prependBaseURL('/assets/images/FiQCI-banner.webp')} 1280w, ` +
-        `${prependBaseURL('/assets/images/FiQCI-banner-1920.webp')} 1920w`
-      }
+      src={banner.src}
+      srcset={banner.srcSet.attribute}
       sizes="100vw"
       alt="Hero background"
       fetchpriority="high"

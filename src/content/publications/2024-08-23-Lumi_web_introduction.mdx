@@ -3,7 +3,7 @@ title: 'Getting started with Helmi through LUMI web interface'
 date: 2024-08-23
 collection: publications
 header:
-  teaser: /assets/images/helmi-lumi-web-interface/thumbnail.webp
+  teaser: ../../assets/images/helmi-lumi-web-interface/thumbnail.webp
 published: true
 hidden: true
 author: Huyen Do
@@ -12,6 +12,15 @@ filters:
   Type: Instructions # Blog, Instructions, News, Resource Call
   Theme: Programming # Technical, Algorithm, Programming, HPC+QC+AI
 ---
+
+import { Image } from 'astro:assets'
+import img_jupyter_starting from '../../assets/images/helmi-lumi-web-interface/jupyter_starting.webp'
+import img_lumi_jupyter from '../../assets/images/helmi-lumi-web-interface/lumi_jupyter.webp'
+import img_jupyter_example from '../../assets/images/helmi-lumi-web-interface/jupyter_example.webp'
+import img_sbatch from '../../assets/images/helmi-lumi-web-interface/sbatch.webp'
+import img_squeue from '../../assets/images/helmi-lumi-web-interface/squeue.webp'
+import img_workspace from '../../assets/images/helmi-lumi-web-interface/workspace.webp'
+import img_output_print from '../../assets/images/helmi-lumi-web-interface/output_print.webp'
 
 > **In this guide:** Learn how to access the Helmi quantum computer through the LUMI web interface.  
 > **System requirements:** Internet access and a code editor.
@@ -44,7 +53,7 @@ Login into LUMI [web interface](https://www.lumi.csc.fi/public/) then click on `
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/jupyter_starting.webp" alt="jupyter start" />
+        <Image src={img_jupyter_starting} alt="jupyter start" />
     </figure>
 </div>
 
@@ -52,7 +61,7 @@ Fill in the required fields as shown in the picture below:
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/lumi_jupyter.webp" alt="jupyter on lumi" />
+        <Image src={img_lumi_jupyter} alt="jupyter on lumi" />
     </figure>
 </div>
 
@@ -75,7 +84,7 @@ Once your Jupyter session is active, you can start writing and testing your quan
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/jupyter_example.webp" alt="jupyter example" />
+        <Image src={img_jupyter_example} alt="jupyter example" />
     </figure>
 </div>
 
@@ -179,7 +188,7 @@ sbatch script.sh
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/sbatch.webp" alt="sbatch output" />
+        <Image src={img_sbatch} alt="sbatch output" />
     </figure>
 </div>
 
@@ -191,7 +200,7 @@ squeue --me
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/squeue.webp" alt="squeue output" />
+        <Image src={img_squeue} alt="squeue output" />
     </figure>
 </div>
 
@@ -199,7 +208,7 @@ If you type the command again and see no output, the job has already finished. Y
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/workspace.webp" alt="work space" />
+        <Image src={img_workspace} alt="work space" />
     </figure>
 </div>
 
@@ -207,7 +216,7 @@ All the `print()` statements from the Python file will be written in the output 
 
 <div style="text-align: center;">
     <figure style="display: inline-block; text-align: left;  margin: 0; padding: 0;">
-        <img src="/assets/images/helmi-lumi-web-interface/output_print.webp" alt="sbatch output" />
+        <Image src={img_output_print} alt="sbatch output" />
     </figure>
 </div>
 
