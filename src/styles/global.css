@@ -145,7 +145,7 @@ c-modal.modal-wide {
     word-break: break-word;
 }
 
-mjx-container {
+.katex-display {
     @apply lg:overflow-x-hidden;
     @apply max-w-[95%];
     @apply lg:max-w-full;

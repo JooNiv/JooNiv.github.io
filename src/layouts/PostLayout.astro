@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content'
 import { Image } from 'astro:assets'
+import 'katex/dist/katex.min.css'
 import BaseLayout from './BaseLayout.astro'
 import Banner from '../components/Banner.astro'
 import { Breadcrumbs } from '../components/Breadcrumbs.jsx'
@@ -36,19 +37,6 @@ const search = indexed && {
 }
 ---
 <BaseLayout title={title} description={description} image={social.src} search={search}>
-  <Fragment slot="head">
-    <script is:inline>
-      MathJax = {
-        tex: {
-          inlineMath: [['$', '$'], ['\\(', '\\)']],
-          displayMath: [['$$', '$$'], ['\\[', '\\]']]
-        },
-        svg: { fontCache: 'global' }
-      };
-    </script>
-    <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  </Fragment>
-
   <Banner title={type} />
   <article class="pb-[60px] itemscope" itemtype="http://schema.org/BlogPosting">
     <div id="blogView" class='flex flex-col items-top mb-2'>

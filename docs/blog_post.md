@@ -210,7 +210,12 @@ $$
 some more text
 ```
 
-`$$ latex here $$` written inside a sentence is also shown inline. The equations are rendered with MathJax in the browser.
+`$$ latex here $$` written inside a sentence is also shown inline.
+
+The equations are rendered with [KaTeX](https://katex.org) when the site is built, so readers' browsers don't need to load
+a maths library. KaTeX supports most LaTeX maths, including `\ket`, `\bra` and `\braket`; see the
+[list of supported functions](https://katex.org/docs/supported). If an equation can't be rendered, the build fails with an
+error naming the file and the problem, e.g. `Undefined control sequence`.
 
 ## References
 

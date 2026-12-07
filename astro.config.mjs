@@ -9,7 +9,8 @@ import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import { isProductionSite, siteUrl } from './src/lib/env.js'
 import { redirectPaths } from './src/lib/redirects.js'
-import rehypeMathPassthrough from './src/lib/rehype-math-passthrough.js'
+import rehypeKatex from 'rehype-katex'
+import rehypeKatexErrors from './src/lib/rehype-katex-errors.js'
 
 const excludedFromSitemap = page => {
   const path = new URL(page).pathname.replace(/(\.html|\/)$/, '')
@@ -27,7 +28,7 @@ export default defineConfig({
     ...(isProductionSite ? [sitemap({ filter: page => !excludedFromSitemap(page) })] : []),
   ],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeMathPassthrough] }),
+    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, rehypeKatexErrors] }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
   image: {
