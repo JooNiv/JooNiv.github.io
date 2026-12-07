@@ -217,8 +217,10 @@ const page = pageByUrl('/my-page/')
 The `client:` directive decides how the component runs in the browser:
 
 - no directive: the component is rendered to plain HTML when the site is built and ships no JavaScript. Use this for components without any interactivity.
-- `client:load`: the component is rendered when the site is built and becomes interactive in the browser. Use this by default for interactive components.
-- `client:only="react"`: the component is rendered only in the browser. Use this for components that use `window`, `document` or `localStorage` while rendering, or that show data fetched in the browser.
+- `client:load`: the component is rendered when the site is built and becomes interactive in the browser. Use this by default for interactive components, including ones that fetch data in the browser: fetch inside `useEffect` and render a loading state until the data arrives.
+- `client:only="react"`: the component is rendered only in the browser. Avoid it where possible: the page is empty where the component goes until its JavaScript has loaded, and the content then pushes the rest of the page down. Only use it for components that need `window`, `document` or `localStorage` while rendering and can't move that code into `useEffect`.
+
+With `client:load` the first render in the browser must produce the same HTML as the build did. Anything that differs between the two, such as comparing dates to the current time, has to be computed in `useEffect` after the first render. See how `Events.jsx` splits upcoming and past events.
 
 Then register the page in `src/lib/pages.js`, which gives it its title (used in the banner, breadcrumbs and browser tab) and lets the navigation bar link to it:
 
