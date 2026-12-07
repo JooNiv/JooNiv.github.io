@@ -6,6 +6,8 @@
   - [New alert](#new-alert)
   - [New Quantum Computer](#new-quantum-computer)
   - [New tool](#new-tool)
+  - [New access card](#new-access-card)
+  - [Images](#images)
   - [New page](#new-page)
   - [New / edited text content](#new--edited-text-content)
 - [Structure](#structure)
@@ -23,8 +25,12 @@ Most of the static (constant) content of the site is read from `src/data/constan
 Therefore to edit the content of the website one edits the constants.yml file.
 This file describes the basic structure of the constants.yml file and explains how to make changes to the content on the site.
 
-With `npm run dev` running, changes to `constants.yml` show up in the browser after a reload.
-Blog posts and events are separate Markdown files, see [Adding a blog](blog_post.md) and [Adding an event](event.md).
+Lists that have images are in their own files in `src/data/`: the access cards on the front page (`access-cards.yml`),
+the resources on the access page (`access-resources.yml`) and the blog authors (`authors.yml`).
+These files are checked when the site is built: a missing field stops the build with an error naming the entry and the field, and a wrong image path with an error naming the image.
+
+With `npm run dev` running, changes to these files show up in the browser after a reload.
+Blog posts and events are separate MDX files, see [Adding a blog](blog_post.md) and [Adding an event](event.md).
 
 
 ## New announcement
@@ -86,35 +92,34 @@ Add the quantum computer to the lists at:
     ...
 ```
 
-and
+and add it to `src/data/access-resources.yml`:
 
 ```yml
-"/access/":
-  quantum_resources:
-    - name: Aalto Q20
-      desc: |-
-        Aalto Q20 is an IQM superconducting quantum computer with 20 qubits in a square grid topology. It is operated by Aalto University.
-      image: "/assets/images/aalto-qc/aalto-q20.webp"
-      links:
-        - link: "/resource-call"
-          teaser: "Apply for access to Aalto Q20"
-        - link: "https://docs.csc.fi/computing/quantum-computing/running-quantum-jobs/"
-          teaser: "How to access Aalto Q20, instructions"
-          icon: mdiArrowRight
-    ...
+- id: aalto-q20 #used in the resource's link, /access/#aalto-q20
+  category: quantum #quantum, supercomputer or emulation
+  name: Aalto Q20
+  desc: |-
+    Aalto Q20 is an IQM superconducting quantum computer with 20 qubits in a square grid topology. It is operated by Aalto University.
+  image: ../assets/images/aalto-qc/aalto-q20.webp #path relative to this file
+  links:
+    - link: "/resource-call"
+      teaser: "Apply for access to Aalto Q20"
+    - link: "https://docs.csc.fi/computing/quantum-computing/running-quantum-jobs/"
+      teaser: "How to access Aalto Q20, instructions"
+      icon: mdiArrowRight
+...
 ```
 
-The latter applies also for new supercomputer and emulation resources (`supercomputer_resources`, `emulation_resources`).
+The same file has the supercomputer and emulation resources (`category: supercomputer` and `category: emulation`).
+Resources are shown in the order of the file.
 
 On the access page the resources are listed in a sidebar grouped as quantum computers, supercomputers and emulation, and
-selecting one shows its details. Each resource gets its own link from its name, e.g. `/access/#vtt-q50`, while
-`/access/#quantum`, `/access/#super` and `/access/#emulation` open the first resource of a group. Optional fields:
+selecting one shows its details. Each resource gets its own link from its `id`, e.g. `/access/#vtt-q50`, while
+`/access/#quantum`, `/access/#super` and `/access/#emulation` open the first resource of a group. To move a resource to
+the collapsed "Retired" group, add:
 
 ```yml
-    - name: VTT Q5 (Helmi)
-      id: helmi #Optional, overrides the link generated from the name (/access/#helmi)
-      retired: true #Optional, moves the resource to the collapsed "Retired" group
-      ...
+  retired: true
 ```
 
 ## New tool
@@ -128,6 +133,43 @@ Tools are listed in the "Tools" section of the status page:
       href: https://fiqci.fi/QCut
     ...
 ```
+
+## New access card
+
+The cards under "Get Access" on the front page are in `src/data/access-cards.yml`, in the order they are shown:
+
+```yml
+- id: quantum #unique name for the card
+  title: Quantum computers
+  href: /access/#quantum
+  teaser: ../assets/images/vtt-images/VTT_lab-2.webp #path relative to this file
+  description: |-
+    The Finnish quantum-computing infrastructure (FiQCI) provides access to quantum computers
+    through the LUMI supercomputer environment. ...
+  links:
+    - title: Quantum computer resources
+      href: /access/#quantum
+...
+```
+
+## Images
+
+Images are stored in `src/assets/images/`. They are resized and optimised when the site is built, so the address of an
+image on the site is generated and not its path in the repository. Images are referred to:
+
+- in blog posts and in the files in `src/data/`, with a path relative to the file, e.g. `../assets/images/aalto-qc/aalto-q20.webp` from `src/data/`.
+- in components and pages, by importing the image, e.g. `import logo from '../assets/images/FiQCI-logo.webp'`.
+
+Some images are used by the site itself:
+
+- `FiQCI-logo.webp` is the logo in the navigation bar and `FiQCI-logo-preview.webp` the default preview image when a page is shared on social media.
+- `FiQCI-banner-1920.webp` is the background of the front page and `FiQCI-banner.webp` the banner at the top of the other pages.
+- The footer logos are in `src/assets/footer-icons/` and `src/assets/images/funders/`, imported in `src/components/Footer.astro`.
+- `favicon.webp` is the browser tab icon. To make a new one, upload a PNG at https://favicon.io/favicon-converter/,
+  download the result, convert the 16x16 image to WebP and replace `favicon.webp` with it.
+
+Files that need a fixed address, such as PDFs that are linked to, go in `public/` instead and are served from the site root,
+e.g. `public/assets/report.pdf` at `/assets/report.pdf`.
 
 ## New page
 
@@ -144,7 +186,7 @@ const page = pageByUrl('/my-page/')
 const data = constants['/my-page/']
 ---
 <PageLayout title={page.title}>
-  <div class="my-[24px] text-on-white">
+  <div class="my-[24px] text-on-surface">
     <p>{data.desc}</p>
   </div>
 </PageLayout>
@@ -164,11 +206,11 @@ import { pageByUrl } from '../../lib/pages.js'
 const page = pageByUrl('/my-page/')
 ---
 <PageLayout title={page.title}>
-  <p class="text-on-white">a bunch of content here</p>
+  <p class="text-on-surface">a bunch of content here</p>
 
   <MyComponent client:load {...constants['/my-page/']} />
 
-  <p class="text-on-white">more content here</p>
+  <p class="text-on-surface">more content here</p>
 </PageLayout>
 ```
 
@@ -244,7 +286,7 @@ After the global constants the contents are split so that each page has its own 
 ...
 ```
 
-Each section contains static text content, link urls, image paths, etc. that the page is using.
+Each section contains static text content, link urls, etc. that the page is using.
 
 ## Home
 
@@ -274,20 +316,9 @@ Each section contains static text content, link urls, image paths, etc. that the
       access:
         title: How to get access
         href: /access
-
-  access_cards: #resource access cards under the hero content
-    - title: Quantum computers
-      href: /access/#quantum
-      teaser: /assets/images/vtt-images/VTT_lab-2.webp
-      description: |-
-        The Finnish quantum-computing infrastructure (FiQCI) provides access to quantum computers
-        through the LUMI supercomputer environment. ...
-      links:
-        - title: Quantum computer resources
-          href: /access/#quantum
-    ...
 ```
 
+The cards under "Get Access" come from `src/data/access-cards.yml`, see [New access card](#new-access-card).
 The "Blogs and Instructions" and "Events" cards on the front page show the newest publications and events automatically.
 
 ## Access
@@ -305,28 +336,10 @@ The "Blogs and Instructions" and "Events" cards on the front page show the newes
     - text: |-
         Access to LUMI-Q VLQ is coming soon!
       type: info
-
-  quantum_resources: #list of the available quantum computers, see New Quantum Computer
-    - name: Aalto Q20
-      ...
-
-  supercomputer_resources: #list of the available supercomputer resources
-    - name: LUMI
-      desc: |-
-        Presently the backbone of the classical HPC and AI resources in FiQCI. ...
-      image: "/assets/images/FiQCI-banner.webp"
-      links:
-        - link: "https://docs.lumi-supercomputer.eu/"
-          teaser: "How to access Lumi"
-          icon: mdiArrowRight
-        - link: "https://www.lumi-supercomputer.eu/"
-          teaser: "Read more about LUMI (LUMI website)"
-          icon: mdiOpenInNew
-
-  emulation_resources: #list of the available emulation / simulation resources
-    - name: Quantum emulation with LUMI
-      ...
 ```
+
+The quantum computers, supercomputers and emulation resources listed on the access page come from
+`src/data/access-resources.yml`, see [New Quantum Computer](#new-quantum-computer).
 
 ## About
 
@@ -442,4 +455,4 @@ The site currently has no cookie policy page, so this section is not shown anywh
 
 ## Others
 
-If content is not in the constants.yml file it is either in a relevant React component in `src/components` or in a page file in `src/pages`.
+If content is not in the constants.yml file or the other files in `src/data/`, it is either in a relevant component in `src/components` or in a page file in `src/pages`.

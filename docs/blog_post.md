@@ -1,7 +1,7 @@
 This document is an outline for writing a blog post for the FiQCI website. The document covers the most common
 formatting and syntax topics and explains technical aspects to know when writing a blog. Also use old blogs as a reference.
-E.g. [Circuit-Knitting-Blog.md](../src/content/publications/2024-08-27-Circuit-Knitting-Blog.md),
-[Topology.md](../src/content/publications/2024-08-29-Topology.md) are good examples since not all old blogs exactly follow the principles
+E.g. [Circuit-Knitting-Blog.mdx](../src/content/publications/2024-08-27-Circuit-Knitting-Blog.mdx),
+[Topology.mdx](../src/content/publications/2024-08-29-Topology.mdx) are good examples since not all old blogs exactly follow the principles
 outlined here.
 
 ## Contents
@@ -10,23 +10,27 @@ outlined here.
 - [Filename](#filename)
 - [Metadata](#metadata)
 - [Author](#author)
-- [Abstract](#abstract)
+- [Lead and cover image](#lead-and-cover-image)
 - [Headings](#headings)
 - [Images](#images)
 - [Tables](#tables)
 - [Code blocks](#code-blocks)
 - [LaTex](#latex)
 - [References](#references)
+- [MDX syntax](#mdx-syntax)
 - [Previewing the post](#previewing-the-post)
 - [Other important remarks](#other-important-remarks)
 
 ## Filename
 
 Have the filename of the post begin with the publication date in yyyy-mm-dd. The filename should then be
-"yyyy-mm-dd-Blog-Title.md". The file should be placed in `/src/content/publications/`.
+"yyyy-mm-dd-Blog-Title.mdx". The file should be placed in `/src/content/publications/`.
 
-The filename becomes the address of the post: `2024-08-27-Circuit-Knitting-Blog.md` is published at
+The filename becomes the address of the post: `2024-08-27-Circuit-Knitting-Blog.mdx` is published at
 `/publications/2024-08-27-Circuit-Knitting-Blog.html`. Don't rename a post after publishing it, as that changes its address.
+
+Posts are written in [MDX](https://mdxjs.com/), which is Markdown that also allows components. Most Markdown works as usual;
+see [MDX syntax](#mdx-syntax) for the differences.
 
 ## Metadata
 
@@ -37,8 +41,10 @@ Below is a code block containing example metadata for a blog. This is included a
 ---
 title: 'The main title of the post' #Blog title
 date: yyyy-mm-dd #the date of publication as yyyy-mm-dd
-header: #thumbnail image for the post
-  teaser: /assets/images/{path to teaser image of your blog} #e.g /assets/images/topology/thumbnail.webp
+header: #cover image of the post
+  teaser: ../../assets/images/{folder}/{image} #path relative to this file, e.g. ../../assets/images/topology/thumbnail.webp
+  alt: "Short description of the image" #required; use "" if the image is purely decorative
+lead: "Short introduction to the post" #optional, see Lead and cover image
 published: true #set to false to leave the post out of the site entirely
 author: author name #name of the author, must match an entry in src/data/authors.yml
 tags: #keywords related to the topic of the blog, e.g Q20, Quantum, etc
@@ -57,30 +63,34 @@ Optional fields:
 - `description: ...` a one-sentence summary used for the page description and link previews.
 - `hidden: true` keeps the post out of the blog listings, the "Read next" list and search, while it is still reachable by its address.
 
-The `collection` and `layout` fields found in older posts are no longer needed and can be left out.
+Do not add a `layout` field: MDX reserves it, and the build fails if it is set. The `collection` field found in older posts is not needed.
 
-If the metadata is invalid (for example a missing `title` or a malformed `date`), the build fails with an error naming the file and the field.
+If the metadata is invalid, the build fails with an error naming the file and the field. This includes a missing `title`,
+a malformed `date`, a missing `header.alt`, an `author` that is not in `authors.yml` and an image path that does not exist.
 
 ## Author
 
 The `author` field must match a name in `src/data/authors.yml`, which provides the author's name, bio and avatar shown next to the post.
-Add yourself there if you are a new author:
+Add yourself there if you are a new author, and put your picture in `src/assets/images/authors/`:
 
 ```yml
 Firstname Lastname:
   name        : "Firstname Lastname"
   bio         : "Your title at your organisation"
-  avatar      : "/assets/images/authors/Firstname_Lastname.webp"
+  avatar      : "../assets/images/authors/Firstname_Lastname.webp" #path relative to authors.yml
 ```
 
-## Abstract
-Begin the blog with a short abstract and wrap it with "*" for italics:
-```markdown
-*Short abstract in italics*
+## Lead and cover image
+
+A post begins with its title, then the `lead` from the metadata in italics, then the cover image (`header.teaser`), and then the text of the post.
+The lead is a short introduction to the post; it may contain Markdown such as links. Don't repeat it at the start of the text.
+
+```yml
+lead: "Quantum computers are amongst the most sensitive instruments ever built. In this post we ..."
 ```
 
-If the post has a teaser image (`header.teaser`) and begins with an italic abstract, the teaser image is shown
-automatically right after the abstract.
+The cover image is also shown on the post's cards (front page, blog listing, "Read next"), and a cropped version of it is used as the
+preview image when the post is shared on social media.
 
 ## Headings
 
@@ -99,35 +109,31 @@ To avoid clashing with the main title, use `## Header 2` as the biggest heading 
 
 ## Images
 
-Images are stored under `/public/assets/images/`, preferably in a folder named after your blog, and are referred to
-without the `/public` part. You can add images in markdown like:
+Images are stored under `src/assets/images/`, preferably in a folder named after your blog. Images that several posts use,
+such as logos, are stored once and shared. Refer to images with a path relative to the post file:
 ```markdown
-![alt text goes here](/assets/images/{path to your image})
+![alt text goes here](../../assets/images/{folder}/{image})
 ```
-
-**NOTE**: Images will not display on VS Code's markdown preview. For the preview to work, use
-`![alt text goes here](../../../public/assets/images/{path to your image})` just remember to change before publishing.
 
 e.g:
 ```markdown
-![Example on how circuit changes when a wire is cut](/assets/images/Circuit-Knitting-Blog/circuit-knitting-general-example.webp)
+![Example on how circuit changes when a wire is cut](../../assets/images/Circuit-Knitting-Blog/circuit-knitting-general-example.webp)
 ```
 
-You can also use HTML for more fine-grained layout control:
-```html
-<figure style="define styles here in css">
-    <img src="/assets/images/{path to your image}" alt="alt text goes here" style="more css">
-</figure>
-```
+Images are resized and optimised automatically when the site is built, so readers on small screens download smaller versions.
+A wrong path makes the build fail with an error naming the image.
 
+For more control over the layout, import the image and use Astro's `Image` component. The imports go right after the metadata:
+```mdx
+import { Image } from 'astro:assets'
+import grid from '../../assets/images/topology/grid.webp'
 
-e.g
-```html
 <figure style="display: inline-block; text-align: left; margin: 0; padding: 0;">
-    <img src="/assets/images/topology/grid.webp" alt="Qubit grid" style="width: 70%">
+  <Image src={grid} alt="Qubit grid" style="width: 70%" />
 </figure>
 ```
 
+`Image` needs an `alt` text. Don't use plain `<img>` tags for images in `src/assets/`: they are not optimised and their paths do not work.
 For consistent styles, use markdown syntax when possible. Prefer `.webp` images to keep the pages fast.
 
 ## Tables
@@ -140,7 +146,9 @@ Markdown:
 | this        | amazing   | table        |
 ```
 
-If the table needs to be centred HTML is needed:
+The column alignment can be set in the separator row: `:---` left, `:---:` centred, `---:` right.
+
+For more control HTML can be used:
 ```html
 <div align="center">
   <table>
@@ -221,9 +229,28 @@ This will show up as [[1]](#references).
 The `## References` heading must be followed directly by the numbered list. The list is shown in a collapsible
 "References" section at the end of the post.
 
+## MDX syntax
+
+MDX is stricter than Markdown where HTML and curly braces are concerned. The build fails with the line number if something is not valid.
+
+- HTML tags must be closed: write `<br />`, `<hr />` and `<img ... />`, not `<br>`.
+- Comments are written `{/* comment */}`; `<!-- comment -->` does not work.
+- Links in angle brackets (`<https://example.com>`) do not work; write `[https://example.com](https://example.com)`.
+- `{` and `}` in the text start JavaScript expressions. In normal text write them as `\{` and `\}`; in code blocks and LaTex they work as usual.
+- CSS in a `<style>` block must be wrapped as a string:
+
+  ````mdx
+  <style>{`
+    table { margin-left: auto; margin-right: auto; }
+  `}</style>
+  ````
+
+- A line beginning with `import` or `export` is read as code, so don't start a paragraph with those words.
+- Markdown also works inside HTML elements, e.g. `**bold**` inside a `<figcaption>`.
+
 ## Previewing the post
 
-Run `npm run dev` and open `http://localhost:4321/publications/{your filename without .md}.html`. The page reloads
+Run `npm run dev` and open `http://localhost:4321/publications/{your filename without .mdx}.html`. The page reloads
 automatically as you edit. See the [README](../README.md) for setting up the development environment.
 
 New posts show up in site search only after running `npm run build`, as the search index is built from the built site.
@@ -243,5 +270,5 @@ to the end of the blog. It is added automatically.
 Resource calls (`Type: Resource Call`) are handled specially: only the newest one is shown in the blog listings, it is
 listed first in search results when it matches, and the address `/resource-call` always redirects to it.
 
-For other syntax etc have a look at [Circuit-Knitting-Blog.md](../src/content/publications/2024-08-27-Circuit-Knitting-Blog.md),
-[Topology.md](../src/content/publications/2024-08-29-Topology.md), and [markdown guide](https://www.markdownguide.org/basic-syntax/)
+For other syntax etc have a look at [Circuit-Knitting-Blog.mdx](../src/content/publications/2024-08-27-Circuit-Knitting-Blog.mdx),
+[Topology.mdx](../src/content/publications/2024-08-29-Topology.mdx), and [markdown guide](https://www.markdownguide.org/basic-syntax/)

@@ -14,7 +14,11 @@ import { newestResourceCall } from '../utils/resourceCalls.js'
 
 const { entry } = Astro.props
 const { title, description, date, filters, tags, header, lead } = entry.data
-const author = entry.data.author && (await getEntry(entry.data.author)).data
+const authorEntry = entry.data.author && await getEntry(entry.data.author)
+if (entry.data.author && !authorEntry) {
+  throw new Error(`Unknown author "${entry.data.author.id}" in ${entry.id}; add it to src/data/authors.yml`)
+}
+const author = authorEntry?.data
 const leadHtml = lead && await renderInline(lead)
 const social = await socialImage(header.teaser)
 const type = filters.Type

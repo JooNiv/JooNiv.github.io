@@ -100,17 +100,20 @@ Pushed changes can also be previewed at either https://dev.fiqci.fi/ for the dev
 # Project structure
 
 ```text
-public/assets/          images, PDFs and other static files, served at /assets/...
+public/                 files served as they are, e.g. PDFs at /assets/...
+src/assets/             images; resized and optimised when the site is built
 src/content/
-  publications/         blog posts, instructions, news and resource calls (Markdown)
-  events/               events (Markdown)
+  publications/         blog posts, instructions, news and resource calls (MDX)
+  events/               events (MDX, metadata only)
 src/data/
   constants.yml         site texts, navigation, alerts and per-page content
   authors.yml           publication authors
+  access-cards.yml      access cards on the front page
+  access-resources.yml  resources on the access page
 src/pages/              routes; each file becomes a URL
 src/layouts/            page layouts (base, page, post)
 src/components/         React and Astro components
-src/lib/                build-time helpers (site data, environment, Markdown plugins)
+src/lib/                build-time helpers (site data, image presets, environment, Markdown plugins)
 src/styles/global.css   Tailwind entry point and csc-ui overrides
 ```
 
