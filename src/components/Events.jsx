@@ -1,5 +1,5 @@
 import '../lib/cscUiTheme.js'
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
     CPagination, CCheckbox, CSelect, CButton, CModal, CCard,
     CCardTitle, CCardContent, CCardActions
@@ -7,10 +7,10 @@ import {
 import { EventCardComponent } from './EventCards';
 
 //Split events to past and upcoming ones
-const SplitEvents = events => {
+const SplitEvents = (events, now) => {
     let res = { upcoming: [], past: [] };
     events.forEach(event => {
-        (new Date(event.date) >= new Date() ? res.upcoming : res.past).push(event);
+        (new Date(event.date) >= now ? res.upcoming : res.past).push(event);
     });
     return res;
 };
@@ -164,8 +164,11 @@ const EventsList = ({ id, title, events, paginationOptions, handlePageChange, sh
 
 
 //Full events component
-export const Events = ({ events }) => {
-    const events_dict = SplitEvents(events); //get events
+export const Events = ({ events, buildTime }) => {
+    // The first render splits at build time so it matches the prerendered HTML; the effect below re-splits at the current time
+    const [now, setNow] = useState(() => new Date(buildTime));
+    useEffect(() => setNow(new Date()), []);
+    const events_dict = useMemo(() => SplitEvents(events, now), [events, now]);
     const [isModalOpen, setIsModalOpen] = useState(false); //modal control
     const [filters, setFilters] = useState({
         "Skill level": { "Advanced": false, "Beginner": false },
@@ -246,7 +249,7 @@ export const Events = ({ events }) => {
         //also update item count in pagination options
         setOptionsUpcoming(prev => ({ ...prev, itemCount: filtered.upcoming.length }));
         setOptionsPast(prev => ({ ...prev, itemCount: filtered.past.length }));
-    }, [filters]);
+    }, [filters, events_dict]);
 
     const onOpenDialog = () => { //modal control
         setIsModalOpen(true);

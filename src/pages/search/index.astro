@@ -7,6 +7,6 @@ const page = pageByUrl('/search/')
 ---
 <BaseLayout title={page.title}>
   <div class="not-prose">
-    <SiteSearch client:only="react" />
+    <SiteSearch client:load />
   </div>
 </BaseLayout>

@@ -274,6 +274,11 @@ c-modal::part(root) {
     width: var(--fiqci-modal-width, 600px);
 }
 
+/* Prerendered closed modals would otherwise show their content until csc-ui loads */
+c-modal:not(:defined) {
+    display: none;
+}
+
 /* Modal content scrolls inside the card's padding */
 c-modal > c-card::part(root) {
     overflow: auto;

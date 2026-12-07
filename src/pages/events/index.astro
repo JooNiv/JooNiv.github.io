@@ -8,6 +8,6 @@ const page = pageByUrl('/events/')
 ---
 <PageLayout title={page.title}>
   <div class="not-prose">
-    <Events client:only="react" events={await getEvents()} />
+    <Events client:load events={await getEvents()} buildTime={new Date().toISOString()} />
   </div>
 </PageLayout>

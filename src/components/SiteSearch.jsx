@@ -255,7 +255,8 @@ export const SiteSearch = () => {
     pageSizes: [5, 10, 15, 25, 50]
   });
 
-  const [query, setQuery] = useState("");
+  // Keeps text typed into the prerendered input before hydration
+  const [query, setQuery] = useState(() => typeof document === 'undefined' ? '' : document.getElementById('search-box')?.value ?? '');
 
   useEffect(() => {
     document.body.classList.add("min-w-fit")
@@ -283,12 +284,13 @@ export const SiteSearch = () => {
   // Try to load from localStorage on mount
   useEffect(() => {
     let params = new URLSearchParams(document.location.search);
-    let initSearch = params.get("search");
+    // "query" comes from the search form submitted before hydration
+    let initSearch = params.get("search") || params.get("query");
     if (initSearch && initSearch.trim() !== "") {
       setQuery(initSearch);
       searchContent(initSearch).then(setResults);
     }
-    else{
+    else if (!query) {
       const state = getLocalStorageState('siteSearchState');
       if (state && state.query !== undefined && state.filters) {
         setFilters(state.filters);
