@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import mdx from '@astrojs/mdx'
+import expressiveCode from 'astro-expressive-code'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import pagefind from 'astro-pagefind'
@@ -23,13 +24,24 @@ export default defineConfig({
   build: { format: 'preserve' },
   integrations: [
     react(),
+    expressiveCode({
+      themes: ['github-light', 'github-dark'],
+      themeCssSelector: theme => `[data-theme='${theme.type}']`,
+      useDarkModeMediaQuery: false,
+      defaultProps: { frame: 'code' },
+      styleOverrides: {
+        borderRadius: '6px',
+        borderWidth: '0px',
+        codeBackground: ({ theme }) => (theme.type === 'dark' ? '#161b22' : '#f6f8fa'),
+        frames: { frameBoxShadowCssValue: 'none' },
+      },
+    }),
     mdx(),
     pagefind(),
     ...(isProductionSite ? [sitemap({ filter: page => !excludedFromSitemap(page) })] : []),
   ],
   markdown: {
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, rehypeKatexErrors] }),
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
   image: {
     // Sources are already compressed WebP; 75 keeps re-encoded files at about their original size

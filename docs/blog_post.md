@@ -188,6 +188,24 @@ Code goes here
 
 Always give the language (`python`, `bash`, `yaml`, ...) so the code gets syntax highlighting.
 
+Code blocks are rendered with [Expressive Code](https://expressive-code.com/), which adds a copy button to every block. Optional
+settings go after the language:
+
+````
+```python title="run_circuit.py" {3-4}
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+```
+````
+
+- `title="..."` shows a file name tab above the block.
+- `{3-4}` highlights lines 3 to 4. Single lines and lists also work, e.g. `{1, 5-6}`.
+- `frame="terminal"` draws the block as a terminal window, which suits shell commands.
+
+See the [Expressive Code docs](https://expressive-code.com/key-features/syntax-highlighting/) for more options.
+
 ## LaTex
 
 Equations special characters etc can be added with latex. Use `$ latex here $` for inline and for multiline

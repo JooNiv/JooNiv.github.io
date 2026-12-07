@@ -163,14 +163,6 @@ c-modal.modal-wide {
     overflow-x: auto;
 }
 
-#blogView pre.astro-code {
-    background-color: #f6f8fa !important;
-    border-radius: 6px;
-    padding: 16px;
-    overflow-x: auto;
-    @apply scroll-smooth;
-}
-
 #tags-data {
   overflow-x: hidden;
 }
@@ -183,15 +175,6 @@ c-modal.modal-wide {
     font-size: 0.875em;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     word-break: break-word;
-}
-
-[data-theme='dark'] #blogView pre.astro-code {
-    background-color: #161b22 !important;
-}
-
-[data-theme='dark'] .astro-code,
-[data-theme='dark'] .astro-code span {
-    color: var(--shiki-dark) !important;
 }
 
 [data-theme='dark'] #blogView :not(pre) > code {
