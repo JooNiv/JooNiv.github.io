@@ -40,8 +40,8 @@ const BlogFilters = ({ filters, handleFilterChange }) => {
 
 //Checkbox filters
 const FilterCategory = ({ category, options, handleCheckboxChange }) => (
-    <div>
-        <h3 className='font-bold mb-[10px]'>{category}</h3>
+    <fieldset>
+        <legend className='font-bold mb-[10px]'>{category}</legend>
         {Object.keys(options).map(option => (  //generate a chekcbox for each filter category
             <CCheckbox
                 hideMessage={true}
@@ -52,15 +52,16 @@ const FilterCategory = ({ category, options, handleCheckboxChange }) => (
                 <p className='text-sm'>{option}</p>
             </CCheckbox>
         ))}
-    </div>
+    </fieldset>
 );
 
 //Theme filter
 const FilterTheme = ({ selectedTheme, handleChangeTheme }) => (
     <div>
-        <p className='font-bold mb-[10px]'>Theme</p>
+        <p className='font-bold mb-[10px]' aria-hidden='true'>Theme</p>
         <CSelect
             hideMessage={true}
+            aria-label='Theme'
             className='py-2'
             clearable
             value={selectedTheme}

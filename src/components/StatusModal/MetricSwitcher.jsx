@@ -30,6 +30,7 @@ export const MetricSwitcher = (props) => {
                         hideMessage={true}
                         className='py-2'
                         clearable
+                        aria-label='Qubit metric'
                         value={metricsState.qubitMetric}
                         //items={qubitMetricOptions}
                         placeholder='Choose metric'
@@ -68,6 +69,7 @@ export const MetricSwitcher = (props) => {
                                                     type="number"
                                                     step="any"
                                                     className="w-20 px-2 py-1 text-sm border rounded-sm"
+                                                    aria-label='Qubit metric threshold'
                                                     value={qubitInputValue}
                                                     onChange={(e) => {
                                                         setQubitInputValue(e.target.value);
@@ -123,6 +125,7 @@ export const MetricSwitcher = (props) => {
                                                 min="0"
                                                 max="1"
                                                 step="0.01"
+                                                aria-label='Qubit metric threshold slider'
                                                 value={metricsState.thresholdQubit}
                                                 onChange={(e) => updateMetricsState('thresholdQubit', parseFloat(e.target.value))}
                                                 className="absolute top-0 left-0 w-full h-full opacity-70 cursor-pointer bg-transparent appearance-none slider"
@@ -159,6 +162,7 @@ export const MetricSwitcher = (props) => {
                         hideMessage={true}
                         className='py-2'
                         clearable
+                        aria-label='Coupler metric'
                         value={metricsState.couplerMetric}
                         placeholder='Choose metric'
                         onChange={(e) => {
@@ -196,6 +200,7 @@ export const MetricSwitcher = (props) => {
                                                     type="number"
                                                     step="any"
                                                     className="w-20 px-2 py-1 text-sm border rounded-sm"
+                                                    aria-label='Coupler metric threshold'
                                                     value={couplerInputValue}
                                                     onChange={(e) => {
                                                         setCouplerInputValue(e.target.value);
@@ -251,6 +256,7 @@ export const MetricSwitcher = (props) => {
                                                 min="0"
                                                 max="1"
                                                 step="0.01"
+                                                aria-label='Coupler metric threshold slider'
                                                 value={metricsState.thresholdCoupler}
                                                 onChange={(e) => updateMetricsState('thresholdCoupler', parseFloat(e.target.value))}
                                                 className="absolute top-0 left-0 w-full h-full opacity-70 cursor-pointer bg-transparent appearance-none slider"

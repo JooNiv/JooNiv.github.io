@@ -169,7 +169,7 @@ export const ServiceStatus = (props) => {
         {props.info}
       </p>
       <p className='text-[16px]'>
-        {props.lumi?.desc} <a href={props.lumi?.link?.href} className="hover:underline text-fiqci-link">{props.lumi?.link?.title}</a>.
+        {props.lumi?.desc} <a href={props.lumi?.link?.href} className="underline text-fiqci-link">{props.lumi?.link?.title}</a>.
       </p>
       <Alerts alerts={props.alerts} />
       <div className='pt-[24px] flex flex-col gap-6 mb-0 justify-start'>

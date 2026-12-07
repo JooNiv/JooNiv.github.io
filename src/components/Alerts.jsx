@@ -37,10 +37,10 @@ export const Alerts = ({ alerts = [] }) => {
     <div className='flex flex-col gap-3 text-on-surface'>
       {sections.map(section => (
         <section key={section.type} aria-label={section.title} className={`border-l-4 px-4 py-3 ${section.box}`}>
-          <h3 className={`flex items-center gap-2 font-bold ${section.heading}`}>
+          <h2 className={`flex items-center gap-2 font-bold text-base! ${section.heading}`}>
             <Icon path={section.icon} />
             {section.title}
-          </h3>
+          </h2>
           <ul className='pl-8 divide-y divide-black/10 dark:divide-white/10'>
             {section.items.map((alert, index) => (
               <li key={index}><AlertItem {...alert} /></li>

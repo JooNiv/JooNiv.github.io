@@ -75,7 +75,7 @@ const SearchBar = ({ setResults, setQuery, query }) => {
     <div className='flex flex-row items-center w-full min-h-[42px]'>
       <span className='flex mx-3 text-on-surface'><CIcon size={24} path={mdiMagnify} /></span>
       <form onSubmit={handleSubmit} className='w-full mr-3'>
-        <input onChange={handleSearchBar} className="w-full focus:outline-hidden" placeholder="Search..." type="text" id="search-box" name="query" value={query} />
+        <input onChange={handleSearchBar} className="w-full focus:outline-hidden" placeholder="Search..." aria-label="Search" type="text" id="search-box" name="query" value={query} />
       </form>
       <span className='flex mx-3 text-on-surface cursor-pointer' onClick={() => handleClose()}><CIcon size={24} path={mdiClose} /></span>
       <span className='flex mr-3'><CButton onClick={handleSubmit} size='small' appearance="ghost">Search</CButton></span>
@@ -156,8 +156,8 @@ const ResultArea = ({ paginationOptions, setOptions, results, type, href, id }) 
 
 const Filters = ({ filters, handleCheckboxChange }) => {
   return (
-    <div className='text-on-surface'>
-      <p className='font-semibold mb-[16px]'>Results type</p>
+    <fieldset className='text-on-surface'>
+      <legend className='font-semibold mb-[16px]'>Results type</legend>
       <div className='ml-[-10px] flex flex-col'>
         {Object.keys(filters).map(option => (
           <CCheckbox
@@ -171,7 +171,7 @@ const Filters = ({ filters, handleCheckboxChange }) => {
           </CCheckbox>
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 };
 

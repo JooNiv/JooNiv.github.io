@@ -83,7 +83,7 @@ Different quantum computer implementations, such as superconducting qubits, trap
 
 ## Experiment: Comparing Circuit Design with Different Layouts
 
-This experiment explores the impact of qubit layout on the performance of two implementations of the encoded Grover's search algorithm. Although both circuits perform the same logical function, that is, they are mathematically equivalent, they differ in their encoding and decoding stages. This results in variations in the analysis stage to match the encoded outcome with the logical input. More details about how this encoded version of Grover's search is implemented can be found [here](https://fiqci.fi/_posts/2024-08-26-Grover-Error-Detecting/).
+This experiment explores the impact of qubit layout on the performance of two implementations of the encoded Grover's search algorithm. Although both circuits perform the same logical function, that is, they are mathematically equivalent, they differ in their encoding and decoding stages. This results in variations in the analysis stage to match the encoded outcome with the logical input. More details about how this encoded version of Grover's search is implemented can be found in the [blog post on the encoded Grover's search](https://fiqci.fi/publications/2024-08-26-Grover-Error-Detecting).
 
 Encoded Version 1 (Figure 3) is based on the work by Pokharel and Lidar [[12]](#references), but employs a different encoding method that better matches the star-shape topology of Helmi, our 5-qubit QPU. The original circuit for a linear chain topology (Figure 4) is here marked as Encoded Version 2. Circuit 1, which considers the actual topology of the QPU used, reduces the need for SWAP gates when running on Helmi.
 
@@ -176,7 +176,7 @@ When these circuits were run on our 5-qubit QPU, Circuit 1 outperformed Circuit 
 
 ## Notebooks
 
-The Jupyter Notebook with the codes used in this post can be found [here](https://github.com/CSCfi/Quantum/blob/main/Grover-Search-on-Helmi/2_version_of_encoding.ipynb). They can be executed directly on the FiQCI infrastructure.
+The Jupyter Notebook with the codes used in this post can be found in the [Grover search encoding notebook](https://github.com/CSCfi/Quantum/blob/main/Grover-Search-on-Helmi/2_version_of_encoding.ipynb). They can be executed directly on the FiQCI infrastructure.
 
 ## Conclusion
 

@@ -11,9 +11,9 @@ export const GetAccess = props => {
             <div>
                 <h2>Getting Started</h2>
 
-                <p className="pt-4">{getting_started?.text} <a className="text-base text-fiqci-link hover:underline" href={getting_started?.link.href}>{getting_started?.link.title}</a></p>
+                <p className="pt-4">{getting_started?.text} <a className="text-base text-fiqci-link underline" href={getting_started?.link.href}>{getting_started?.link.title}</a></p>
 
-                <p className="pt-4">Please see status of services from <a className="text-base text-fiqci-link hover:underline" href={prependBaseURL("/status")}>Status</a> -page.</p>
+                <p className="pt-4">Please see status of services from <a className="text-base text-fiqci-link underline" href={prependBaseURL("/status")}>Status</a> -page.</p>
             </div>
 
             <Alerts alerts={props.alerts} />

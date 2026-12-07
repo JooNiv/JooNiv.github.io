@@ -144,14 +144,14 @@ cookie_consent:
         Additionally, users should also acknowledge using FiQCI quantum computers if applicable:
 
       acknowledge-link-url: /resource-call
-      acknowledge-link-text: see here
+      acknowledge-link-text: see the latest resource call
 
 "/status/":
   info: Here you can find the status of the Quantum Computers connected to LUMI.
   lumi:
-    desc: Additionally you can view upcoming LUMI service breaks
+    desc: Additionally you can view upcoming LUMI service breaks on the
     link:
-      title: here
+      title: LUMI service status page
       href: https://www.lumi-supercomputer.eu/lumi-service-status/
   alerts: # Grouped into error, warning and info sections; type defaults to info
     - text: |-

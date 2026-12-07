@@ -10,7 +10,7 @@ const responsive = async (src, widths, sizes) => {
   return { src: image.src, srcSet: image.srcSet.attribute, sizes }
 }
 
-export const heroBanner = () => getImage({ src: banner, widths: [640, 1024, 1280, 1920], sizes: '100vw' })
+export const heroBanner = () => getImage({ src: banner, widths: [640, 1024, 1280, 1536, 1920], sizes: '100vw' })
 
 export const cardImage = src => responsive(src, cardImageWidths, cardImageSizes)
 
