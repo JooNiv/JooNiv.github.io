@@ -29,7 +29,9 @@ const ResourceDetails = ({ resource, hidden }) => (
         {resource.image && (
             <img
                 className="w-full max-w-[420px] lg:w-[320px] shrink-0 aspect-video object-cover self-start"
-                src={prependBaseURL(resource.image)}
+                src={resource.image.src}
+                srcSet={resource.image.srcSet}
+                sizes={resource.image.sizes}
                 alt={resource.name}
                 loading="lazy"
                 decoding="async"

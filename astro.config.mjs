@@ -30,7 +30,11 @@ export default defineConfig({
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeMathPassthrough] }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
-  // Sources are already compressed WebP; 75 keeps re-encoded files at about their original size
-  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { webp: { quality: 75 } } } },
+  image: {
+    // Sources are already compressed WebP; 75 keeps re-encoded files at about their original size
+    service: { entrypoint: 'astro/assets/services/sharp', config: { webp: { quality: 75 } } },
+    // Images get a srcset up to twice their display width, so phones download smaller versions
+    layout: 'constrained',
+  },
   vite: { plugins: [tailwindcss()] },
 })

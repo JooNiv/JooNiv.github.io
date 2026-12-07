@@ -16,8 +16,8 @@ const { supportEmail, feedbackEmail, copyright } = Astro.props
         <div class="w-full md:w-auto py-6 mr-8">
           <p class="font-semibold text-[16px] pb-4">Brought to you by:</p>
           <div class="flex flex-wrap items-center space-x-0 lg:space-x-3 mt-1">
-            <Image src={vttLogo} alt="VTT" class="h-12 w-auto" />
-            <Image src={aaltoLogo} alt="Aalto University" class="h-12 w-auto dark:brightness-0 dark:invert" />
+            <Image src={vttLogo} alt="VTT" height={48} layout="fixed" class="h-12 w-auto" />
+            <Image src={aaltoLogo} alt="Aalto University" height={48} layout="fixed" class="h-12 w-auto dark:brightness-0 dark:invert" />
             <Image src={cscLogo} alt="CSC" class="h-12 w-auto dark:brightness-0 dark:invert" />
           </div>
         </div>
@@ -25,8 +25,8 @@ const { supportEmail, feedbackEmail, copyright } = Astro.props
         <div class="w-full md:w-auto py-6">
           <p class="font-semibold text-[16px] pb-4">Supported by:</p>
           <div class="flex flex-wrap items-center space-x-0 lg:space-x-3 mt-1">
-            <Image src={academyLogo} alt="Academy of Finland" class="h-16 w-auto" />
-            <Image src={euLogo} alt="EU Funding" class="h-12 w-auto" />
+            <Image src={academyLogo} alt="Academy of Finland" height={64} layout="fixed" class="h-16 w-auto" />
+            <Image src={euLogo} alt="EU Funding" height={48} layout="fixed" class="h-12 w-auto" />
           </div>
         </div>
       </div>

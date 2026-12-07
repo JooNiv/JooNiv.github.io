@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import { mdiArrowRight, mdiOpenInNew } from '@mdi/js'
 import CscUiElements from './CscUiElements.astro'
+import { cardImageWidths, cardImageSizes } from '../lib/images.js'
 import { prependBaseURL, isExternal } from '../utils/url'
 
 const { cards = [] } = Astro.props
@@ -10,7 +11,7 @@ const { cards = [] } = Astro.props
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 mb-2 sm:mb-0 gap-[32px]">
   {cards.map(({ title, teaser, description, links }) => (
     <c-card class="flex flex-auto flex-col flex-wrap border border-gray-200 dark:border-border rounded-none shadow-md overflow-hidden hover:shadow-lg p-0 m-0 w-full bg-[#0D2B53] text-white">
-      <Image src={teaser} alt="teaser" class="w-full h-[227px] object-cover" />
+      <Image src={teaser} alt="" widths={cardImageWidths} sizes={cardImageSizes} class="w-full h-[227px] object-cover" />
       <c-card-content class="flex flex-col border-none px-10 pb-10 pt-6">
         <h3 class='text-[22px] font-bold mr-10'>{title}</h3>
 

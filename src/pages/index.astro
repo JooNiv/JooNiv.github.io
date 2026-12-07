@@ -8,12 +8,14 @@ import { BlogCards } from '../components/BlogCards.jsx'
 import { EventCards } from '../components/EventCards.jsx'
 import { constants } from '../lib/constants.js'
 import { getPublications, getEvents, pageSearch } from '../lib/site.js'
+import { heroBanner } from '../lib/images.js'
 
 const home = constants['/']
 const about = constants['/about/']
 const missionLinks = home.mission.links
 const publications = await getPublications()
 const events = await getEvents()
+const banner = await heroBanner()
 const accessCards = (await getCollection('accessCards')).map(({ data }) => data).sort((a, b) => a.order - b.order)
 const arrow = 'M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z'
 const pitch = [
@@ -22,6 +24,7 @@ const pitch = [
 ]
 ---
 <BaseLayout title="Welcome" search={pageSearch('/')}>
+  <link slot="head" rel="preload" as="image" href={banner.src} imagesrcset={banner.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
   <Hero {...home.hero} />
 
   <Section heading="Get Access"><AccessCards cards={accessCards} /></Section>

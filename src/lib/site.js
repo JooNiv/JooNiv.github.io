@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import { createMarkdownProcessor } from '@astrojs/markdown-remark'
 import { constants } from './constants.js'
 import { pages } from './pages.js'
+import { cardImage } from './images.js'
 
 const pad = n => String(n).padStart(2, '0')
 export const formatDMY = date => `${date.getUTCDate()}.${date.getUTCMonth() + 1}.${date.getUTCFullYear()}`
@@ -42,16 +43,16 @@ export const renderInline = async text => {
 
 
 export const getPublications = async () =>
-  (await getPublicationEntries()).filter(isVisible).map((entry, index) => ({
+  Promise.all((await getPublicationEntries()).filter(isVisible).map(async (entry, index) => ({
     key: String(index + 1),
     type: entry.data.filters.Type || 'Post',
     title: entry.data.title,
     url: publicationUrl(entry.id),
     date: formatDMY(entry.data.date),
-    teaser: entry.data.header.teaser?.src || '',
+    teaser: await cardImage(entry.data.header.teaser),
     hidden: JSON.stringify(entry.data.hidden ?? null),
     filters: filtersAsStrings(entry.data.filters),
-  }))
+  })))
 
 export const getEvents = async () =>
   (await getEventEntries()).map((entry, index) => ({

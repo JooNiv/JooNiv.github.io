@@ -4,11 +4,12 @@ import PageLayout from '../../layouts/PageLayout.astro'
 import { GetAccess } from '../../components/GetAccess.jsx'
 import { constants } from '../../lib/constants.js'
 import { pageByUrl } from '../../lib/pages.js'
+import { resourceImage } from '../../lib/images.js'
 
 const page = pageByUrl('/access/')
-const resources = (await getCollection('accessResources'))
+const resources = await Promise.all((await getCollection('accessResources'))
   .sort((a, b) => a.data.order - b.data.order)
-  .map(({ id, data }) => ({ id, ...data, image: data.image.src }))
+  .map(async ({ id, data }) => ({ id, ...data, image: await resourceImage(data.image) })))
 const inCategory = category => resources.filter(resource => resource.category === category)
 ---
 <PageLayout title={page.title}>

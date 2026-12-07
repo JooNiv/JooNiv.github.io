@@ -2,7 +2,7 @@
 import { mdiArrowRight, mdiArrowDown, mdiOpenInNew } from '@mdi/js'
 import CscUiElements from './CscUiElements.astro'
 import { prependBaseURL, isExternal, isAnchor } from '../utils/url'
-import { heroBanner } from '../lib/banner.js'
+import { heroBanner } from '../lib/images.js'
 
 const { tagline, subtitle, buttons = [], announcement } = Astro.props
 const banner = await heroBanner()

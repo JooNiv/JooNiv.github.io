@@ -18,6 +18,7 @@ const baseSchema = image => z.object({
 const publications = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/publications', generateId }),
   schema: ({ image }) => baseSchema(image).extend({
+    header: z.object({ teaser: image(), alt: z.string() }),
     author: reference('authors').optional(),
     hidden: z.boolean().optional(),
     lead: z.string().optional(),

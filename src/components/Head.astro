@@ -3,7 +3,7 @@ import { themeToCss } from '@cscfi/csc-ui'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import { constants } from '../lib/constants.js'
 import { isDevSite } from '../lib/env.js'
-import { heroBanner } from '../lib/banner.js'
+import { socialImage } from '../lib/images.js'
 import favicon from '../assets/images/favicon.webp'
 import preview from '../assets/images/FiQCI-logo-preview.webp'
 
@@ -11,8 +11,8 @@ const { title, description, image } = Astro.props
 const pageUrl = new URL(Astro.url.pathname, Astro.site)
 const absolute = path => new URL(path, Astro.site).href
 const matomoUrl = import.meta.env.PUBLIC_MATOMO_URL
+const defaultSocial = await socialImage(preview)
 // :root:root outranks tokens.css, which Astro links after this head content
-const banner = await heroBanner()
 const brandTheme = themeToCss({ primary: '#004E84' }).replace(':root', ':root:root')
 ---
 <head>
@@ -38,11 +38,10 @@ const brandTheme = themeToCss({ primary: '#004E84' }).replace(':root', ':root:ro
   <meta property="og:url" content={pageUrl.href}>
   <meta property="og:title" content={title || constants.title}>
   <meta property="og:description" content={description || title}>
-  <meta property="og:image" content={absolute(image || preview.src)}>
+  <meta property="og:image" content={absolute(image || defaultSocial.src)}>
   <meta name="google-site-verification" content="p4UjGUzyLKNumVehEA-0X6ISlYP4z9Rr9uKWDWo1PVA" />
 
   <link rel="icon" href={favicon.src} />
-  <link rel="preload" as="image" href={banner.src} imagesrcset={banner.srcSet.attribute} imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin>
   {matomoUrl && <link rel="preconnect" href={`https://${matomoUrl}`}>}
   <link rel="dns-prefetch" href="https://fiqci-backend.2.rahtiapp.fi">
