@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
+import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import pagefind from 'astro-pagefind'
@@ -13,7 +14,7 @@ import rehypeMathPassthrough from './src/lib/rehype-math-passthrough.js'
 
 const excludedFromSitemap = page => {
   const path = new URL(page).pathname.replace(/(\.html|\/)$/, '')
-  return /^\/(api|events)\/.+/.test(path) || path === '/404' || redirectPaths.includes(path)
+  return /^\/events\/.+/.test(path) || path === '/404' || redirectPaths.includes(path)
 }
 
 export default defineConfig({
@@ -22,6 +23,7 @@ export default defineConfig({
   build: { format: 'preserve' },
   integrations: [
     react(),
+    mdx(),
     pagefind(),
     ...(isProductionSite ? [sitemap({ filter: page => !excludedFromSitemap(page) })] : []),
   ],

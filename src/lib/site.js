@@ -32,6 +32,7 @@ export const getEventEntries = async () =>
 
 const isVisible = entry => !entry.data.hidden
 
+
 export const getPublications = async () =>
   (await getPublicationEntries()).filter(isVisible).map((entry, index) => ({
     key: String(index + 1),
@@ -51,7 +52,8 @@ export const getEvents = async () =>
     title: entry.data.title,
     url: encodeURI(entry.data.link),
     date: formatISODate(entry.data.date),
-    content: stripHtml(entry.rendered?.html),
+    when: entry.data.when,
+    summary: entry.data.summary,
     filters: filtersAsStrings(entry.data.filters),
   }))
 

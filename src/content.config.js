@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
-const generateId = ({ entry }) => entry.replace(/\.md$/, '')
+const generateId = ({ entry }) => entry.replace(/\.mdx$/, '')
 
 const baseSchema = z.object({
   title: z.string(),
@@ -15,7 +15,7 @@ const baseSchema = z.object({
 }).loose()
 
 const publications = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/publications', generateId }),
+  loader: glob({ pattern: '*.mdx', base: './src/content/publications', generateId }),
   schema: baseSchema.extend({
     author: z.string().optional(),
     hidden: z.boolean().optional(),
@@ -23,9 +23,11 @@ const publications = defineCollection({
 })
 
 const events = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/events', generateId }),
+  loader: glob({ pattern: '*.mdx', base: './src/content/events', generateId }),
   schema: baseSchema.extend({
     link: z.string(),
+    when: z.string(),
+    summary: z.string(),
   }),
 })
 

@@ -19,10 +19,10 @@ export const EventCardComponent = props => {
                         </div>
                     </a>
                     <p className="text-sm text-gray-500 dark:text-on-surface-muted pb-2 pt-1">
-                        {props.content.split(":")[0]}
+                        {props.when}
                     </p>
                     <p>
-                        {props.content.split(":")[1].slice(0,90) + "..."}
+                        {props.summary.slice(0, 90) + "..."}
                     </p>
                 </div>
             </CCardContent>

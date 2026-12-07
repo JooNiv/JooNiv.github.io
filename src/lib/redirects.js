@@ -1,4 +1,4 @@
-/** Paths served by redirect-only pages; kept out of the sitemap and listed as redirects in /api/pages.json. */
+/** Paths served by redirect-only pages; kept out of the sitemap. */
 export const redirectPaths = [
   '/resource-call',
   '/qcut',
