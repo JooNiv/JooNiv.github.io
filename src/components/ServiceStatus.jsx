@@ -172,7 +172,7 @@ export const ServiceStatus = (props) => {
         {props.lumi?.desc} <a href={props.lumi?.link?.href} className="underline text-fiqci-link">{props.lumi?.link?.title}</a>.
       </p>
       <Alerts alerts={props.alerts} />
-      <div className='pt-[24px] flex flex-col gap-6 mb-0 justify-start'>
+      <div className='pt-[24px] flex flex-col gap-6 mb-4 justify-start'>
         <h2 className='text-on-surface'>Reservations</h2>
         <p>
           VTT devices can at times be reserved. At these times the queue will be paused.
