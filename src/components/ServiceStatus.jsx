@@ -51,7 +51,7 @@ const StatusCard = (props) => {
 }
 
 export const ToolCard = ({ name, description, href, href_text }) => (
-  <a href={prependBaseURL(href)} className='group block h-full' target="_blank" rel="noopener noreferrer">
+  <a href={prependBaseURL(href)} className='group block h-full' {...(isExternal(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
     <CCard className='border-[0.2px] border-gray-100 dark:border-border rounded-none shadow-md group-hover:shadow-xl h-full'>
       <CCardTitle className='font-bold text-on-surface text-[18px]'>
         <p>{name}</p>
