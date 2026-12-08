@@ -50,7 +50,7 @@ const StatusCard = (props) => {
   )
 }
 
-const ToolCard = ({ name, description, href }) => (
+export const ToolCard = ({ name, description, href, href_text }) => (
   <a href={prependBaseURL(href)} className='group block h-full' target="_blank" rel="noopener noreferrer">
     <CCard className='border-[0.2px] border-gray-100 dark:border-border rounded-none shadow-md group-hover:shadow-xl h-full'>
       <CCardTitle className='font-bold text-on-surface text-[18px]'>
@@ -182,21 +182,6 @@ export const ServiceStatus = (props) => {
           <CButton onClick={() => setBookingModalOpen(true)}>View Reservations</CButton>
         </div>
       </div>
-
-      <div id="tools" className='pt-[24px] flex flex-col gap-6 mb-0 justify-start scroll-mt-24'>
-        <h2 className='text-on-surface'>Tools</h2>
-        <p className='text-[16px] pb-0'>
-          FiQCI provides software to help you get more out of the quantum computers.
-        </p>
-        {tools.length > 0 && (
-          <CAccordion outlined className='mb-6'>
-            <CAccordionItem heading={`Software tools (click to expand)`} value="tools">
-              <ToolCarousel tools={tools} />
-            </CAccordionItem>
-          </CAccordion>
-        )}
-      </div>
-
 
       <div className='flex flex-col sm:flex-row gap-4 sm:gap-20'>
         <h2 className='text-on-surface'>Devices</h2>
