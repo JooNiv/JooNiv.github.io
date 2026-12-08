@@ -1,0 +1,13 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import { Tools } from '../../components/Tools.jsx'
+import { constants } from '../../lib/constants.js'
+import { pageByUrl } from '../../lib/pages.js'
+
+const page = pageByUrl('/tools/')
+---
+<PageLayout title={page.title}>
+  <div class="not-prose">
+    <Tools client:load tools={constants['/status/'].tools} />
+  </div>
+</PageLayout>
