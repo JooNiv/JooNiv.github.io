@@ -5,6 +5,8 @@
 @import '@cscfi/csc-ui/css/tailwind-theme.css';
 @import './Calendar.css';
 
+@source '../../node_modules/circuit-composer/src';
+
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
