@@ -25,6 +25,7 @@
     "astro": "^7.4.5",
     "astro-expressive-code": "^0.44.4",
     "astro-pagefind": "^2.0.1",
+    "circuit-composer": "github:FiQCI/circuit-composer#0.1.0",
     "date-fns": "^4.4.0",
     "dompurify": "^3.4.17",
     "framer-motion": "^14.9.1",
