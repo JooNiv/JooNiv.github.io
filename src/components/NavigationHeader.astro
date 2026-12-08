@@ -1,60 +1,182 @@
 ---
-import { mdiMagnify, mdiMenu, mdiWeatherNight, mdiWeatherSunny } from '@mdi/js'
-import { prependBaseURL } from '../utils/url'
+import { mdiMagnify, mdiMenu, mdiWeatherNight, mdiWeatherSunny } from "@mdi/js";
+import { prependBaseURL } from "../utils/url";
 
 interface Props {
-  logo: string
-  nav: { title: string, href: string }[]
-  currentPath: string
+  logo: string;
+  nav: { title: string; href: string }[];
+  currentPath: string;
 }
 
-const { logo, nav, currentPath } = Astro.props
-const normalizePath = (path: string) => (path || '').replace(/(index\.html)?\/?$/, '') || '/'
-const items = nav.map(item => ({
+const { logo, nav, currentPath } = Astro.props;
+const normalizePath = (path: string) =>
+  (path || "").replace(/(index\.html)?\/?$/, "") || "/";
+const items = nav.map((item) => ({
   ...item,
   href: prependBaseURL(item.href),
-  active: normalizePath(currentPath) === normalizePath(prependBaseURL(item.href)),
-}))
-const control = 'inline-grid place-items-center h-13 min-w-22 px-4 text-on-surface font-bold text-sm transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--c-primary)_20%,var(--c-surface))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--c-on-primary-subtle)]'
+  active:
+    normalizePath(currentPath) === normalizePath(prependBaseURL(item.href)),
+}));
+const control =
+  "inline-grid place-items-center h-13 min-w-22 px-4 text-on-surface font-bold text-sm transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--c-primary)_20%,var(--c-surface))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--c-on-primary-subtle)]";
+console.log(nav);
+const search_elem = items.filter((item) => item.href === "/search")[0];
+const without_search = items.filter((item) => item.href !== "/search");
 ---
+
 <div class="flex flex-col">
   <div class="flex mx-5 items-center justify-between py-3 navigation-header-topbar">
-    <a href={prependBaseURL('/')} class="flex items-center">
+    <a href={prependBaseURL("/")} class="flex items-center">
       <img src={logo} alt="FiQCI" width={340} height={100} class="h-7 w-auto" />
     </a>
 
-    <nav aria-label="Main" class="lg:flex justify-end hidden navigation-header-buttons">
-      {items.map(item => (
-        <a href={item.href} class={control} aria-current={item.active ? 'page' : undefined}>
-          <span class:list={['flex items-center gap-2 py-2', item.active && 'underline underline-offset-8 decoration-2']}>
+    <nav
+      aria-label="Main"
+      class="lg:flex justify-end hidden navigation-header-buttons"
+    >
+      {without_search.map((item) => (
+        <a
+          href={item.href}
+          class={control}
+          aria-current={item.active ? "page" : undefined}
+        >
+          <span
+            class:list={[
+              "flex items-center gap-2 py-2",
+              item.active && "underline underline-offset-8 decoration-2",
+            ]}
+          >
             {item.title}
-            {item.title === 'Search' && <svg class="size-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiMagnify} /></svg>}
           </span>
         </a>
       ))}
-      <button type="button" class:list={[control, 'cursor-pointer']} data-theme-toggle>
-        <svg class="size-6 fill-current dark:hidden" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiWeatherNight} /></svg>
-        <svg class="size-6 fill-current hidden dark:block" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiWeatherSunny} /></svg>
-      </button>
+      <div>
+        <a
+          href={search_elem.href}
+          class={control}
+          aria-current={search_elem.active ? "page" : undefined}
+          aria-label="Search"
+        >
+          <span
+            class:list={[
+              "flex items-center gap-2 py-2",
+              search_elem.active && "underline underline-offset-8 decoration-2",
+            ]}
+          >
+            {search_elem.title}
+            <svg
+              class="size-6 fill-current"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d={mdiMagnify} />
+            </svg>
+          </span>
+        </a>
+        <button
+          type="button"
+          class:list={[control, "cursor-pointer"]}
+          data-theme-toggle
+        >
+          <svg
+            class="size-6 fill-current dark:hidden"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d={mdiWeatherNight} />
+          </svg>
+          <svg
+            class="size-6 fill-current hidden dark:block"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d={mdiWeatherSunny} />
+          </svg>
+        </button>
+      </div>
     </nav>
 
     <div class="flex lg:hidden items-center gap-2">
-      <button type="button" class:list={[control, 'cursor-pointer']} data-theme-toggle>
-        <svg class="size-6 fill-current dark:hidden" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiWeatherNight} /></svg>
-        <svg class="size-6 fill-current hidden dark:block" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiWeatherSunny} /></svg>
+      <a
+        href={search_elem.href}
+        class={control}
+        aria-current={search_elem.active ? "page" : undefined}
+        aria-label="Search"
+      >
+        <span
+          class:list={[
+            "flex items-center gap-2 py-2",
+            search_elem.active && "underline underline-offset-8 decoration-2",
+          ]}
+        >
+          {search_elem.title}
+          <svg
+            class="size-6 fill-current"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d={mdiMagnify} />
+          </svg>
+        </span>
+      </a>
+      <button
+        type="button"
+        class:list={[control, "cursor-pointer"]}
+        data-theme-toggle
+      >
+        <svg
+          class="size-6 fill-current dark:hidden"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d={mdiWeatherNight} />
+        </svg>
+        <svg
+          class="size-6 fill-current hidden dark:block"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d={mdiWeatherSunny} />
+        </svg>
       </button>
-      <button type="button" class="text-on-surface cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--c-on-primary-subtle)]" aria-label="Menu" aria-expanded="false" aria-controls="navigation-header-mobile" data-menu-toggle>
-        <svg class="size-10 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiMenu} /></svg>
+      <button
+        type="button"
+        class="text-on-surface cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--c-on-primary-subtle)]"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="navigation-header-mobile"
+        data-menu-toggle
+      >
+        <svg
+          class="size-10 fill-current"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d={mdiMenu} />
+        </svg>
       </button>
     </div>
   </div>
 
-  <nav id="navigation-header-mobile" aria-label="Main" class="lg:hidden px-1 mb-10 flex-col items-stretch gap-2 hidden" data-menu>
-    {items.map(item => (
-      <a href={item.href} class:list={[control, 'w-full justify-items-start']} aria-current={item.active ? 'page' : undefined}>
-        <span class:list={['flex items-center gap-2 py-2', item.active && 'underline underline-offset-8 decoration-2']}>
+  <nav
+    id="navigation-header-mobile"
+    aria-label="Main"
+    class="lg:hidden px-1 mb-10 flex-col items-stretch gap-2 hidden"
+    data-menu
+  >
+    {without_search.map((item) => (
+      <a
+        href={item.href}
+        class:list={[control, "w-full justify-items-start"]}
+        aria-current={item.active ? "page" : undefined}
+      >
+        <span
+          class:list={[
+            "flex items-center gap-2 py-2",
+            item.active && "underline underline-offset-8 decoration-2",
+          ]}
+        >
           {item.title}
-          {item.title === 'Search' && <svg class="size-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d={mdiMagnify} /></svg>}
         </span>
       </a>
     ))}
@@ -62,35 +184,58 @@ const control = 'inline-grid place-items-center h-13 min-w-22 px-4 text-on-surfa
 </div>
 
 <script>
-  const root = document.documentElement
-  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
   const syncThemeLabels = () => {
-    const label = root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-    toggles.forEach(toggle => { toggle.setAttribute('aria-label', label); toggle.title = label })
-  }
-  syncThemeLabels()
-  new MutationObserver(syncThemeLabels).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
-  toggles.forEach(toggle => toggle.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    root.dataset.theme = next
-    try { localStorage.setItem('theme', next) } catch {}
-  }))
+    const label =
+      root.dataset.theme === "dark"
+        ? "Switch to light theme"
+        : "Switch to dark theme";
+    toggles.forEach((toggle) => {
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    });
+  };
+  syncThemeLabels();
+  new MutationObserver(syncThemeLabels).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  toggles.forEach((toggle) =>
+    toggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+    }),
+  );
 
-  const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
-  const menu = document.querySelector<HTMLElement>('[data-menu]')
-  const topBar = menuToggle?.closest<HTMLElement>('.navigation-header-topbar')
+  const menuToggle =
+    document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const topBar = menuToggle?.closest<HTMLElement>(".navigation-header-topbar");
   const setOpen = (open: boolean) => {
-    menuToggle?.setAttribute('aria-expanded', String(open))
-    menu?.classList.toggle('hidden', !open)
-    menu?.classList.toggle('flex', open)
-    document.body.style.overflow = open ? 'hidden' : 'visible'
-  }
-  const isOpen = () => menuToggle?.getAttribute('aria-expanded') === 'true'
+    menuToggle?.setAttribute("aria-expanded", String(open));
+    menu?.classList.toggle("hidden", !open);
+    menu?.classList.toggle("flex", open);
+    document.body.style.overflow = open ? "hidden" : "visible";
+  };
+  const isOpen = () => menuToggle?.getAttribute("aria-expanded") === "true";
   const closeOnOutside = (event: Event) => {
-    if (isOpen() && !menu?.contains(event.target as Node) && !topBar?.contains(event.target as Node)) setOpen(false)
-  }
-  menuToggle?.addEventListener('click', () => setOpen(!isOpen()))
-  document.addEventListener('mousedown', closeOnOutside)
-  document.addEventListener('touchstart', closeOnOutside)
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) setOpen(false) })
+    if (
+      isOpen() &&
+      !menu?.contains(event.target as Node) &&
+      !topBar?.contains(event.target as Node)
+    )
+      setOpen(false);
+  };
+  menuToggle?.addEventListener("click", () => setOpen(!isOpen()));
+  document.addEventListener("mousedown", closeOnOutside);
+  document.addEventListener("touchstart", closeOnOutside);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) setOpen(false);
+  });
 </script>
