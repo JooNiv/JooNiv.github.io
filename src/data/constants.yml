@@ -42,10 +42,10 @@ cookie_consent:
     tagline: Making the power of quantum computing accessible
     subtitle: FiQCI – Finnish quantum-computing infrastructure
     announcement:
-      text: Access to the Aalto Q20 Quantum Computer is currently being rolled out! See the CSC Quantum Computing docs for more info.
+      text: Check out FiQCI development tools.
       link:
-        title: CSC Quantum Computing docs
-        href: "https://docs.csc.fi/computing/quantum-computing/overview/"
+        title: FiQCI tools
+        href: /tools
     buttons:
       - title: How to get access
         href: "/access"
@@ -161,9 +161,9 @@ cookie_consent:
       type: info
       link: "https://fiqci.fi/resource-estimator"
     - text: |-
-        Check out the new "Tools" section for FiQCI tools and example notebooks.
+        Check out the new "Tools" page for FiQCI tools and example notebooks.
       type: info
-      link: "#tools"
+      link: "/tools"
     - text: |-
         Aalto Q20 status is currently unreliable and might report online when the device is actually offline. We are working on fixing this issue. Apologies for the inconvenience.
       type: warning
@@ -172,15 +172,19 @@ cookie_consent:
     - name: FiQCI-EMS
       description: Error mitigation service. Adds readout error mitigation, dynamical decoupling, Pauli twirling and zero-noise extrapolation to Qiskit workflows on IQM devices.
       href: https://fiqci.fi/fiqci-ems
+      category: Software
     - name: QCut
       description: Quantum circuit-knitting package. Cut large circuits into smaller subcircuits that fit on current devices and reconstruct the result.
       href: https://fiqci.fi/QCut
+      category: Software
     - name: FiQCI examples
       description: Example notebooks and scripts for running quantum jobs on FiQCI quantum computers through LUMI.
       href: https://github.com/FiQCI/fiqci-examples
+      category: Examples
     - name: FiQCI Resource Estimator
       description: Tool for estimatong the QPU resources consumed by a quantum job.
       href: https://fiqci.fi/resource-estimator
+      category: Web
     
   quantum-computers:
     - name: VTT Q50
