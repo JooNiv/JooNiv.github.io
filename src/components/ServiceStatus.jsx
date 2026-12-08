@@ -59,7 +59,7 @@ export const ToolCard = ({ name, description, href, href_text }) => (
       <CCardContent className='text-on-surface flex flex-col justify-between gap-4 text-[14px]'>
         <p>{description}</p>
         <span className='text-fiqci-link font-bold flex items-center gap-1 group-hover:underline'>
-          Documentation <CIcon path={isExternal(href) ? mdiOpenInNew : mdiArrowRight} />
+          {href_text} <CIcon path={isExternal(href) ? mdiOpenInNew : mdiArrowRight} />
         </span>
       </CCardContent>
     </CCard>
