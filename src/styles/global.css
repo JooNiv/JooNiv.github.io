@@ -6,6 +6,7 @@
 @import './Calendar.css';
 
 @source '../../node_modules/circuit-composer/src';
+@source '../../node_modules/resource-estimator/src';
 
 @plugin '@tailwindcss/typography';
 
