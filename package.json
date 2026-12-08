@@ -37,6 +37,7 @@
     "react-zoom-pan-pinch": "^4.2.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
+    "resource-estimator": "github:FiQCI/resource-estimator#as-astro-package-with-fiqci-styles",
     "swiper": "^14.4.0",
     "tailwindcss": "^4.3.3",
     "yaml": "^2.9.1"
