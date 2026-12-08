@@ -7,6 +7,7 @@ export const pages = [
   { path: 'pages/events.md', url: '/events/', title: 'Events', subtitle: 'Upcoming and past events with connection to FiQCI' },
   { path: 'pages/publications.md', url: '/publications/', title: 'Blogs and Instructions', subtitle: 'Blog posts, publications, and other material of interest' },
   { path: 'pages/search.md', url: '/search/', title: 'Search Results' },
+  { path: 'pages/tools.md', url: '/tools/', title: 'Tools', subtitle: 'Software, web tools and examples for using FiQCI quantum computers' },
   { path: 'pages/status.md', url: '/status/', title: 'Status', subtitle: 'View the status of the Quantum Connections' },
 ]
 
