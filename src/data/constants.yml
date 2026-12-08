@@ -172,18 +172,27 @@ cookie_consent:
     - name: FiQCI-EMS
       description: Error mitigation service. Adds readout error mitigation, dynamical decoupling, Pauli twirling and zero-noise extrapolation to Qiskit workflows on IQM devices.
       href: https://fiqci.fi/fiqci-ems
+      href_text: Documentation
       category: Software
     - name: QCut
       description: Quantum circuit-knitting package. Cut large circuits into smaller subcircuits that fit on current devices and reconstruct the result.
       href: https://fiqci.fi/QCut
+      href_text: Documentation
       category: Software
     - name: FiQCI examples
       description: Example notebooks and scripts for running quantum jobs on FiQCI quantum computers through LUMI.
       href: https://github.com/FiQCI/fiqci-examples
+      href_text: Examples
       category: Examples
-    - name: FiQCI Resource Estimator
+    - name: QPU Resource Estimator
       description: Tool for estimatong the QPU resources consumed by a quantum job.
       href: https://fiqci.fi/resource-estimator
+      href_text: Try it out
+      category: Web
+    - name: Quantum Circuit Composer
+      description: GUI tool for composing simple quantum circuits
+      href: /circuit-composer
+      href_text: Try it out
       category: Web
     
   quantum-computers:
