@@ -20,7 +20,7 @@ const headerLogo = await getImage({ src: logo, height: 56, layout: 'none' })
     <slot name="head" />
   </Head>
   <body class="flex flex-col min-h-screen dark:bg-surface dark:text-on-surface">
-    <SiteChrome client:load />
+    <SiteChrome client:only="React" />
     <header class="sticky top-0 bg-surface z-40 min-h-16" id="navigation-header">
       <NavigationHeader logo={headerLogo.src} nav={getNavItems()} currentPath={Astro.url.pathname} />
     </header>
