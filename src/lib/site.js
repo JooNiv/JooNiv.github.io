@@ -74,5 +74,5 @@ export const pageSearch = url => ({
 export const getNavItems = () =>
   (constants.header_nav || []).map(item => ({
     title: item.title,
-    href: pages.find(page => page.path === item.page)?.url || '/',
+    href: item.href,
   }))

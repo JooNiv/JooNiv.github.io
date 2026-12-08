@@ -11,19 +11,21 @@ title_separator: " – "
 
 header_nav:
   - title: Home
-    page: pages/home.md
-  - title: About FiQCI
-    page: pages/about.md
-  - title: Get Access
-    page: pages/access.md
-  - title: Blogs and Instructions
-    page: pages/publications.md
-  - title: Status
-    page: pages/status.md
+    href: /
+  - title: About
+    href: /about
+  - title: Access
+    href: access
+  - title: Blog
+    href: publications
   - title: Events
-    page: pages/events.md
+    href: events
+  - title: Tools
+    href: /tools
+  - title: Status
+    href: /status
   - title: Search
-    page: pages/search.md
+    href: /search
 
 cookie_consent:
   title: We Use Cookies
