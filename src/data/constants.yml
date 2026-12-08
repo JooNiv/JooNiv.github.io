@@ -176,6 +176,10 @@ cookie_consent:
     - name: FiQCI examples
       description: Example notebooks and scripts for running quantum jobs on FiQCI quantum computers through LUMI.
       href: https://github.com/FiQCI/fiqci-examples
+    - name: FiQCI Resource Estimator
+      description: Tool for estimatong the QPU resources consumed by a quantum job.
+      href: https://fiqci.fi/resource-estimator
+    
   quantum-computers:
     - name: VTT Q50
       qubits: 53
