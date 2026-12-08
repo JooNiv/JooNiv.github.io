@@ -76,7 +76,7 @@ cookie_consent:
     - text: |-
         For estimating the runtime of a quantum job try out the FiQCI QPU resource estimator.
       type: info
-      link: "https://fiqci.fi/resource-estimator"
+      link: /resource-estimator
 
 "/about/":
   desc: |-
@@ -159,7 +159,7 @@ cookie_consent:
     - text: |-
         For estimating the runtime of a quantum job try out the FiQCI QPU resource estimator.
       type: info
-      link: "https://fiqci.fi/resource-estimator"
+      link: /resource-estimator
     - text: |-
         Check out the new "Tools" page for FiQCI tools and example notebooks.
       type: info
@@ -186,7 +186,7 @@ cookie_consent:
       category: Examples
     - name: QPU Resource Estimator
       description: Tool for estimatong the QPU resources consumed by a quantum job.
-      href: https://fiqci.fi/resource-estimator
+      href: /resource-estimator
       href_text: Try it out
       category: Web
     - name: Quantum Circuit Composer
