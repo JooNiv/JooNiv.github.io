@@ -1,10 +1,17 @@
 import React from 'react';
-import { CIcon, CSelect, COption } from '@cscfi/csc-ui-react';
+import { CSelect, COption, COptionValue } from '@cscfi/csc-ui-react';
 import { generateMetricGradient } from '../../utils/generateGradient';
 import { formatMetricValue } from '../../utils/formatMetricValue';
 import { getMetricStatistics } from '../../utils/sidebarUtils';
-import {mdiHelpCircleOutline} from "@mdi/js"
 
+
+// csc-ui rows ignore the pointer, so title tooltips never show; the abbreviation is shown under the name instead.
+const MetricOption = ({ option }) => (
+    <COption value={option.value} name={option.name}>
+        <COptionValue>{option.name}</COptionValue>
+        {option.title && <span part='metric-abbreviation'>{option.title}</span>}
+    </COption>
+)
 
 export const MetricSwitcher = (props) => {
 
@@ -17,14 +24,7 @@ export const MetricSwitcher = (props) => {
         <div className='sticky top-4'>
             <div className='overflow-y-auto scroll-smooth max-h-[70vh] pr-4'>
                 <div>
-                    <div className='flex'>
-                        <p className='font-bold mb-[2px]'>Qubit Metric:</p>
-                        <CIcon
-                            title="Hover over dropdown options for abbreviations."
-                            className='w-5'
-                            path={mdiHelpCircleOutline}
-                        />
-                    </div>
+                    <p className='font-bold mb-[2px]'>Qubit Metric:</p>
                     
                     <CSelect
                         hideMessage={true}
@@ -42,16 +42,7 @@ export const MetricSwitcher = (props) => {
 
 
                     >
-                        {qubitMetricOptions.map(option => 
-                            <COption
-                                key={option.value} 
-                                value={option.value}
-                                name={option.name}
-                                title={option?.title}
-                                >
-                                {option.name}
-                            </COption>
-                        )}
+                        {qubitMetricOptions.map(option => <MetricOption key={option.value} option={option} />)}
                     </CSelect>
                 </div>
 
@@ -171,16 +162,7 @@ export const MetricSwitcher = (props) => {
                             setCouplerInputValue('0');
                         }}
                     >
-                        {couplerMetricOptions.map(option =>
-                            <COption
-                                key={option.value}
-                                value={option.value}
-                                name={option.name}
-                                title={option?.title}
-                            >
-                                {option.name}
-                            </COption>
-                        )}
+                        {couplerMetricOptions.map(option => <MetricOption key={option.value} option={option} />)}
                     </CSelect>
                 </div>
 
