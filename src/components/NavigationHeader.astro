@@ -19,7 +19,6 @@ const items = nav.map((item) => ({
 }));
 const control =
   "inline-grid place-items-center h-13 min-w-22 px-4 text-on-surface font-bold text-sm transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--c-primary)_20%,var(--c-surface))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--c-on-primary-subtle)]";
-console.log(nav);
 const search_elem = items.filter((item) => item.href === "/search")[0];
 const without_search = items.filter((item) => item.href !== "/search");
 ---
