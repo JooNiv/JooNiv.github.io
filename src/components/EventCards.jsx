@@ -34,7 +34,7 @@ export const EventCardComponent = props => {
 
 export const EventCards = ({ events }) => {
     return (
-        <div className="min-[2600px]:mx-auto min-[2600px]:max-w-[50vw]">
+        <div className="3xl:mx-auto 3xl:max-w-[50vw]">
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               { events.slice(-4).reverse().map(({ key, ...event }) => <EventCardComponent key={key} {...event} />) }

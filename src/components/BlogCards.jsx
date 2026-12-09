@@ -29,7 +29,7 @@ export const BlogCardComponent = props => {
 
 export const BlogCards = ({ publications }) => {
     return (
-        <div className="min-[2600px]:mx-auto min-[2600px]:max-w-[50vw]">
+        <div className="3xl:mx-auto 3xl:max-w-[50vw]">
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               { hideOldCalls(publications).slice(-4).reverse().map(({ key, ...blog }) => <BlogCardComponent key={key} {...blog} />) }
