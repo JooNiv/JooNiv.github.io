@@ -1,5 +1,6 @@
 import React from 'react'
-import { CTable } from '@cscfi/csc-ui-react';
+import { CIcon, CTable } from '@cscfi/csc-ui-react';
+import { mdiArrowLeftRight } from '@mdi/js';
 import { formatMetricValue } from '../../utils/formatMetricValue';
 
 const QUBIT_SEGMENT = /^QB(\d+)$/;
@@ -28,7 +29,18 @@ const normalizeId = (id) => {
 // are different kinds of coupler and carry disjoint metrics.
 const shapeOf = (id) => id.split('__')
     .map(segment => (QUBIT_SEGMENT.test(segment) ? 'QB' : segment))
-    .join(' ↔ ');
+    .join('__');
+
+const ShapeLabel = ({ shape }) => (
+    <p className='font-bold text-[14px] flex items-center gap-1'>
+        {shape.split('__').map((segment, i) => (
+            <React.Fragment key={i}>
+                {i > 0 && <><CIcon path={mdiArrowLeftRight} size={16} aria-hidden='true' /><span className='sr-only'>to</span></>}
+                {segment}
+            </React.Fragment>
+        ))}
+    </p>
+);
 
 // A metric keyed on three or more plain qubits describes a group of qubits
 // rather than a coupler between them.
@@ -162,7 +174,7 @@ export const CalibrationTable = (props) => {
         <div className="overflow-auto max-h-[50vh] flex flex-col gap-6">
             {groups.map(group => (
                 <div key={group.shape} className='flex flex-col gap-2'>
-                    <p className='font-bold text-[14px]'>{group.shape}</p>
+                    <ShapeLabel shape={group.shape} />
                     <MetricTable {...tableProps} ids={group.ids} metrics={metricsFor(group.ids)} />
                 </div>
             ))}
