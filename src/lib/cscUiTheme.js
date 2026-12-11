@@ -2,6 +2,7 @@
 const themeOverrides = `
 :host { --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0; --radius-4xl: 0; }
 .rounded, .rounded-xs, .rounded-sm, .rounded-md, .rounded-lg, [class*="rounded-csc-"] { border-radius: 0; }
+:host(c-pagination) c-icon-button::part(root) { border-radius: 0; }
 `
 
 if (typeof ShadowRoot !== 'undefined' && typeof CSSStyleSheet !== 'undefined') {
