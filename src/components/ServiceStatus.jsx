@@ -23,7 +23,7 @@ const StatusCard = (props) => {
       <CCardTitle className='font-bold text-on-surface text-[18px]'>
         <p>{props.name}</p>
       </CCardTitle>
-      <CCardContent className='text-on-surface'>
+      <CCardContent className='text-on-surface grow [&::part(root)]:grow [&::part(root)]:justify-between'>
         <div className="flex flex-col justify-start text-[14px]">
           <p className=""><strong>Qubits:</strong> {props.qubits}</p>
           <p className=""><strong>Basis gates:</strong> {props.basis}</p>
