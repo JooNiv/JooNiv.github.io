@@ -29,6 +29,7 @@ const StatusCard = (props) => {
           <p className=""><strong>Basis gates:</strong> {props.basis}</p>
           <p className=""><strong>Topology:</strong> {props.topology}</p>
           <p className=""><strong>Pulse access:</strong> {props.pulse === "True" ? "Yes" : "No"}</p>
+          {props.queue !== undefined && <p className=""><strong>Queue length:</strong> {props.queue}</p>}
         </div>
 
         <div className='flex flex-col gap-0 text-[14px]'>
@@ -109,18 +110,19 @@ const ToolCarousel = ({ tools }) => {
 
 export const ServiceStatus = (props) => {
   const { status: statusList, loading: statusLoading, refetch: refetchStatus } = useStatus(`${API_BASE_URL}/devices/healthcheck`);
+  const { status: queueData, refetch: refetchQueue } = useStatus(`${API_BASE_URL}/queue`);
   const { bookingData: bookingData } = useBookings(`${API_BASE_URL}/bookings`)
   const qcs = props["quantum-computers"] || [];
 
-  const devicesWithStatus = (qcs.length === 0 || !Array.isArray(statusList))
-    ? qcs
-    : qcs.map(device => {
-      const deviceStatus = statusList.find(({ name }) => name === device.device_id);
-      return {
-        ...device,
-        health: deviceStatus?.health ?? false,
-      };
-    });
+  const devicesWithStatus = qcs.map(device => {
+    const deviceStatus = Array.isArray(statusList) ? statusList.find(({ name }) => name === device.device_id) : undefined;
+    const queueKey = String(device.device_id).toLowerCase();
+    return {
+      ...device,
+      health: deviceStatus?.health ?? false,
+      ...(Object.hasOwn(queueData ?? {}, queueKey) && { queue: queueData[queueKey] }),
+    };
+  });
 
   const [bookingModalOpen, setBookingModalOpen] = useState(false)
   const [modalOpen, setModalOpen] = useState(false);
@@ -204,7 +206,7 @@ export const ServiceStatus = (props) => {
           className='w-min self-start sm:self-center'
           appearance="ghost"
           loading={statusLoading}
-          onClick={refetchStatus}
+          onClick={() => { refetchStatus(); refetchQueue(); }}
         >
           Refresh
           <CIcon path={mdiRefresh} />
