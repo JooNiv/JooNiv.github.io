@@ -3,9 +3,7 @@ import { CSpinner } from '@cscfi/csc-ui-react'
 
 // Matches the Online/Offline pill footprint so cards don't jump.
 export const StatusPillLoading = () => (
-  <div className='text-center text-[#3F3F3F] bg-[#E4E4E4] border-[0.5px] border-[#3F3F3F] rounded-[100px] w-[88px] h-[25px] animate-pulse'>
-    <p className='font-bold text-[14px]'>Loading...</p>
-  </div>
+  <span className='inline-flex h-[25px] min-w-[88px] items-center justify-center border-[0.5px] border-[#3F3F3F] bg-[#E4E4E4] px-2 text-[14px] font-bold text-[#3F3F3F] animate-pulse'>Loading...</span>
 )
 
 export const LoadingBlock = (props) => (
