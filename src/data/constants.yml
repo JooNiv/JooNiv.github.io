@@ -189,11 +189,12 @@ cookie_consent:
       href: /resource-estimator
       href_text: Try it out
       category: Web
-    - name: Quantum Circuit Composer
-      description: GUI tool for composing simple quantum circuits
-      href: /circuit-composer
-      href_text: Try it out
-      category: Web
+    # TODO: Remove comment once composer is ready
+    #- name: Quantum Circuit Composer
+    #  description: GUI tool for composing simple quantum circuits
+    #  href: /circuit-composer
+    #  href_text: Try it out
+    #  category: Web
     
   quantum-computers:
     - name: VTT Q50
