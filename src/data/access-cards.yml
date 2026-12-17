@@ -4,8 +4,8 @@
   teaser: ../assets/images/vtt-images/VTT_lab-2.webp
   description: |-
     The Finnish quantum-computing infrastructure (FiQCI) provides access to quantum computers
-    through the LUMI supercomputer environment. Currently there are two quantum computers
-    available for use: Aalto Q20 and VTT Q50.
+    through the LUMI supercomputer environment. Currently there are three quantum computers
+    available for use: Aalto Q20, VTT Q50, and LUMI-Q VLQ.
   links:
     - title: Quantum computer resources
       href: /access/#quantum
