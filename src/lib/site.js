@@ -8,6 +8,7 @@ import { cardImage } from './images.js'
 const pad = n => String(n).padStart(2, '0')
 export const formatDMY = date => `${date.getUTCDate()}.${date.getUTCMonth() + 1}.${date.getUTCFullYear()}`
 export const formatISODate = date => `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`
+export const eventWhen = ({ when, date }) => /\b\d{4}\b/.test(when) ? when : `${when} ${date.getUTCFullYear()}`
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 const decodeEntities = text => text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) =>
@@ -61,7 +62,7 @@ export const getEvents = async () =>
     title: entry.data.title,
     url: encodeURI(entry.data.link),
     date: formatISODate(entry.data.date),
-    when: entry.data.when,
+    when: eventWhen(entry.data),
     summary: entry.data.summary,
     filters: filtersAsStrings(entry.data.filters),
   }))

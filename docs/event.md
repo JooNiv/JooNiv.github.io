@@ -25,7 +25,7 @@ title: 'Title of the Event' #Event name
 date: yyyy-mm-dd #date of the event (first day) as yyyy-mm-dd
 published: true #leave as is
 link: https://the-event.fi/info/signup #link to event page
-when: "25-26 November" #the days of the event, as shown on the event card
+when: "25-26 November 2026" #the days of the event, with the year, as shown on the event card
 summary: "Two-day introductory course on quantum computers." #short description shown on the event card
 tags: #keywords related to the event, e.g Q20, Quantum, etc
   - tag_1
@@ -41,6 +41,8 @@ filters: #choose appropriate filters from the commented options. If multiple sep
 
 `title`, `date`, `link`, `when` and `summary` are required; the build fails with an error naming the file if one is missing.
 The event card shows the first 90 characters of `summary`.
+Write the year in `when`. If `when` has no year, the card adds the year of `date`, which is wrong if `date` is not in the
+same year as the event.
 The `type: Event` and `header` fields found in older events are not used and can be left out.
 
 ## How events are shown
