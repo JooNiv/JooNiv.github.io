@@ -15,7 +15,7 @@ export const EventCardComponent = props => {
                     >
                         <div className='flex justify-between text-on-surface'>
                             {props.title}
-                            <CIcon className="text-lg" path={mdiOpenInNew} />
+                            <CIcon className="text-lg shrink-0" path={mdiOpenInNew} />
                         </div>
                     </a>
                     <p className="text-sm text-gray-500 dark:text-on-surface-muted pb-2 pt-1">
