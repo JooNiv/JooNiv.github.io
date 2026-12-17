@@ -16,7 +16,7 @@ header_nav:
     href: /about
   - title: Access
     href: access
-  - title: Blog
+  - title: Blogs
     href: publications
   - title: Events
     href: events
@@ -49,7 +49,7 @@ cookie_consent:
     buttons:
       - title: How to get access
         href: "/access"
-      - title: Blogs and Instructions
+      - title: Blogs
         href: /publications
       - title: About FiQCI
         href: "#about"

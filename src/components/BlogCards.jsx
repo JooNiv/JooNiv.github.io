@@ -40,7 +40,7 @@ export const BlogCards = ({ publications }) => {
                     className="text-fiqci-link hover:underline font-bold"
                 >
                     <div className="mx-2 sm:mx-0 flex items-center gap-3">
-                        <div className="text-sm">All blogs and instructions</div>
+                        <div className="text-sm">All blogs</div>
                         <CIcon className="text-lg" path={mdiArrowRight} />
                     </div>
                 </a>
